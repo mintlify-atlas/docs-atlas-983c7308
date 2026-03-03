@@ -1,0 +1,144 @@
+{
+  "projectType": "saas",
+  "projectName": "GenLayer Points",
+  "projectDescription": "A contribution tracking platform for the GenLayer Foundation's Testnet Program with leaderboards, badges, and point multipliers",
+  "theme": "aspen",
+  "primaryColor": "#6366f1",
+  "lightColor": "#a5b4fc",
+  "darkColor": "#4338ca",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Overview",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "Core Concepts",
+            "pages": [
+              "concepts/contributions",
+              "concepts/points-system",
+              "concepts/categories",
+              "concepts/leaderboard"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "User Guides",
+        "groups": [
+          {
+            "group": "Getting Started",
+            "pages": [
+              "guides/authentication",
+              "guides/creating-profile",
+              "guides/connecting-wallet"
+            ]
+          },
+          {
+            "group": "Contributions",
+            "pages": [
+              "guides/submitting-contributions",
+              "guides/contribution-types",
+              "guides/evidence-guidelines"
+            ]
+          },
+          {
+            "group": "Participants",
+            "pages": [
+              "guides/validators",
+              "guides/builders",
+              "guides/stewards"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "Getting Started",
+            "pages": [
+              "api/overview",
+              "api/authentication"
+            ]
+          },
+          {
+            "group": "Endpoints",
+            "pages": [
+              "api/users",
+              "api/contributions",
+              "api/leaderboard",
+              "api/contribution-types"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Development",
+        "groups": [
+          {
+            "group": "Setup",
+            "pages": [
+              "development/setup",
+              "development/backend",
+              "development/frontend"
+            ]
+          },
+          {
+            "group": "Architecture",
+            "pages": [
+              "development/architecture",
+              "development/data-model",
+              "development/authentication-flow"
+            ]
+          },
+          {
+            "group": "Deployment",
+            "pages": [
+              "development/deployment",
+              "development/environment-variables"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "MetaMask wallet authentication with SIWE",
+    "Multi-category contribution tracking (Validators, Builders, Stewards)",
+    "Dynamic point multipliers and scoring system",
+    "Leaderboard with rankings and statistics",
+    "Blockchain integration for validator status",
+    "Evidence submission with reCAPTCHA protection",
+    "Role-based access control",
+    "Public participant profiles",
+    "Referral system"
+  ],
+  "publicApiSurface": [
+    "POST /api/auth/nonce/",
+    "POST /api/auth/login/",
+    "GET /api/auth/verify/",
+    "POST /api/auth/logout/",
+    "GET /api/v1/users/",
+    "GET /api/v1/users/me/",
+    "PATCH /api/v1/users/me/",
+    "GET /api/v1/users/by-address/{address}/",
+    "GET /api/v1/contributions/",
+    "POST /api/v1/contributions/",
+    "GET /api/v1/contributions/{id}/",
+    "PATCH /api/v1/contributions/{id}/",
+    "DELETE /api/v1/contributions/{id}/",
+    "GET /api/v1/contribution-types/",
+    "GET /api/v1/contribution-types/{id}/",
+    "GET /api/v1/contribution-types/statistics/",
+    "GET /api/v1/leaderboard/",
+    "GET /api/v1/leaderboard/stats/",
+    "GET /api/v1/leaderboard/user_stats/by-address/{address}/"
+  ]
+}
