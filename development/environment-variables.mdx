@@ -1,0 +1,678 @@
+---
+title: 'Environment Variables'
+description: 'Complete reference for all environment variables in GenLayer Points'
+---
+
+## Overview
+
+GenLayer Points uses environment variables for configuration. In development, these are stored in `.env` files. In production, they're stored in **AWS Systems Manager Parameter Store**.
+
+## Backend Environment Variables
+
+Location: `backend/.env`
+
+### Django Configuration
+
+<ParamField path="SECRET_KEY" type="string" required>
+  Django secret key for cryptographic signing. Generate with:
+  ```python
+  python -c 'from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())'
+  ```
+  
+  **Production:** Must be kept secret and unique per environment
+</ParamField>
+
+<ParamField path="DEBUG" type="boolean" default="False">
+  Enable Django debug mode. Shows detailed error pages.
+  
+  **Values:**
+  - `True` - Development only
+  - `False` - Production (required)
+  
+  <Warning>
+    Never set `DEBUG=True` in production! It exposes sensitive information.
+  </Warning>
+</ParamField>
+
+<ParamField path="ALLOWED_HOSTS" type="string" required>
+  Comma-separated list of domains that can access the backend.
+  
+  **Example:**
+  ```
+  ALLOWED_HOSTS=localhost,127.0.0.1,testserver
+  ```
+  
+  **Production:**
+  ```
+  ALLOWED_HOSTS=points.genlayer.com,your-app-runner-url.amazonaws.com
+  ```
+</ParamField>
+
+### Database Configuration
+
+<ParamField path="DATABASE_URL" type="string">
+  PostgreSQL connection string. If empty, SQLite is used (development only).
+  
+  **Format:**
+  ```
+  postgresql://username:password@host:port/database
+  ```
+  
+  **Example:**
+  ```
+  DATABASE_URL=postgresql://pointsadmin:securepass@points-db.xxxxx.us-east-1.rds.amazonaws.com:5432/points
+  ```
+  
+  **Development:** Leave empty to use SQLite
+  
+  **Production:** Required - use RDS PostgreSQL
+</ParamField>
+
+### CORS & CSRF Configuration
+
+<ParamField path="CORS_ALLOWED_ORIGINS" type="string" required>
+  Comma-separated list of frontend URLs allowed to make API requests.
+  
+  **Example:**
+  ```
+  CORS_ALLOWED_ORIGINS=http://localhost:5173,https://points.genlayer.com
+  ```
+  
+  <Note>
+    Must include `http://` or `https://` protocol
+  </Note>
+</ParamField>
+
+<ParamField path="CSRF_TRUSTED_ORIGINS" type="string" required>
+  Comma-separated list of trusted origins for CSRF protection.
+  
+  **Example:**
+  ```
+  CSRF_TRUSTED_ORIGINS=https://points.genlayer.com,https://app.genlayer.com
+  ```
+  
+  <Warning>
+    Production must use HTTPS only
+  </Warning>
+</ParamField>
+
+### Authentication Configuration
+
+<ParamField path="SIWE_DOMAIN" type="string" required>
+  Domain name for Sign-In With Ethereum messages.
+  
+  **Example:**
+  ```
+  SIWE_DOMAIN=localhost
+  ```
+  
+  **Production:**
+  ```
+  SIWE_DOMAIN=points.genlayer.com
+  ```
+  
+  <Note>
+    Must match the domain where frontend is hosted (no protocol)
+  </Note>
+</ParamField>
+
+### Blockchain Configuration
+
+<ParamField path="VALIDATOR_CONTRACT_ADDRESS" type="string" required>
+  Ethereum address of the Staking.sol validator contract.
+  
+  **Example:**
+  ```
+  VALIDATOR_CONTRACT_ADDRESS=0x10eCB157734c8152f1d84D00040c8AA46052CB27
+  ```
+  
+  <Note>
+    This is the contract used for validator verification and node upgrade tracking
+  </Note>
+</ParamField>
+
+<ParamField path="VALIDATOR_RPC_URL" type="string" required>
+  RPC endpoint for the GenLayer blockchain.
+  
+  **Default:**
+  ```
+  VALIDATOR_RPC_URL=https://zksync-os-testnet-genlayer.zksync.dev
+  ```
+  
+  Used for:
+  - Fetching validator list
+  - Verifying node versions
+  - Checking contract state
+</ParamField>
+
+<ParamField path="FACTORY_CONTRACT_ADDRESS" type="string">
+  Ethereum address of the ValidatorWalletFactory.sol contract.
+  
+  **Example:**
+  ```
+  FACTORY_CONTRACT_ADDRESS=0x19f030293B97281fb742D9f3699DC9bA439706dD
+  ```
+</ParamField>
+
+### reCAPTCHA Configuration
+
+<ParamField path="RECAPTCHA_PUBLIC_KEY" type="string" required>
+  Google reCAPTCHA v2 site key for spam prevention on contribution submissions.
+  
+  **Get keys:** https://www.google.com/recaptcha/admin
+  
+  Select: **reCAPTCHA v2** → **"I'm not a robot" Checkbox**
+  
+  **Development (test key):**
+  ```
+  RECAPTCHA_PUBLIC_KEY=6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI
+  ```
+  
+  <Note>
+    Test key always passes validation - use for development only
+  </Note>
+</ParamField>
+
+<ParamField path="RECAPTCHA_PRIVATE_KEY" type="string" required>
+  Google reCAPTCHA v2 secret key.
+  
+  **Development (test key):**
+  ```
+  RECAPTCHA_PRIVATE_KEY=6LeIxAcTAAAAAGG-vFI1TnRWxMZNFuojJ4WifJWe
+  ```
+  
+  **Production:** Generate real keys at https://www.google.com/recaptcha/admin
+</ParamField>
+
+### GitHub OAuth Configuration
+
+<ParamField path="GITHUB_CLIENT_ID" type="string">
+  GitHub OAuth App client ID.
+  
+  **Create OAuth App:** https://github.com/settings/developers
+  
+  **Callback URL:**
+  ```
+  http://localhost:8000/api/auth/github/callback/  # Development
+  https://your-domain.com/api/auth/github/callback/  # Production
+  ```
+</ParamField>
+
+<ParamField path="GITHUB_CLIENT_SECRET" type="string">
+  GitHub OAuth App client secret.
+  
+  <Warning>
+    Keep this secret! Never commit to version control.
+  </Warning>
+</ParamField>
+
+<ParamField path="GITHUB_REPO_TO_STAR" type="string">
+  GitHub repository that users must star for certain contributions.
+  
+  **Example:**
+  ```
+  GITHUB_REPO_TO_STAR=genlayerlabs/genlayer-project-boilerplate
+  ```
+</ParamField>
+
+<ParamField path="GITHUB_ENCRYPTION_KEY" type="string">
+  Encryption key for storing GitHub access tokens.
+  
+  Generate with:
+  ```python
+  python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
+  ```
+  
+  <Warning>
+    **CRITICAL:** This key must remain constant. Changing it will make all stored tokens unreadable!
+  </Warning>
+</ParamField>
+
+### Optional Configuration
+
+<ParamField path="BACKEND_URL" type="string" default="http://localhost:8000">
+  Backend URL for constructing OAuth callback URLs.
+  
+  **Production:**
+  ```
+  BACKEND_URL=https://api.points.genlayer.com
+  ```
+</ParamField>
+
+<ParamField path="FRONTEND_URL" type="string" default="http://localhost:5173">
+  Frontend URL for OAuth redirects.
+  
+  **Production:**
+  ```
+  FRONTEND_URL=https://points.genlayer.com
+  ```
+</ParamField>
+
+<ParamField path="CLOUDINARY_CLOUD_NAME" type="string">
+  Cloudinary cloud name for image uploads (optional).
+  
+  **Sign up:** https://cloudinary.com
+</ParamField>
+
+<ParamField path="CLOUDINARY_API_KEY" type="string">
+  Cloudinary API key.
+</ParamField>
+
+<ParamField path="CLOUDINARY_API_SECRET" type="string">
+  Cloudinary API secret.
+</ParamField>
+
+<ParamField path="CRON_SYNC_TOKEN" type="string">
+  Authentication token for cron job endpoints.
+  
+  Generate a random string:
+  ```bash
+  openssl rand -hex 32
+  ```
+</ParamField>
+
+### Complete Backend .env Example
+
+<CodeGroup>
+```bash Development
+# Django Settings
+SECRET_KEY=django-insecure-dev-key-do-not-use-in-production
+DEBUG=True
+ALLOWED_HOSTS=localhost,127.0.0.1,testserver
+
+# Database (empty = use SQLite)
+DATABASE_URL=
+
+# CORS and CSRF
+CORS_ALLOWED_ORIGINS=http://localhost:5173
+CSRF_TRUSTED_ORIGINS=http://localhost:5173
+SIWE_DOMAIN=localhost
+
+# Blockchain
+VALIDATOR_CONTRACT_ADDRESS=0x10eCB157734c8152f1d84D00040c8AA46052CB27
+VALIDATOR_RPC_URL=https://zksync-os-testnet-genlayer.zksync.dev
+FACTORY_CONTRACT_ADDRESS=0x19f030293B97281fb742D9f3699DC9bA439706dD
+
+# reCAPTCHA (test keys)
+RECAPTCHA_PUBLIC_KEY=6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI
+RECAPTCHA_PRIVATE_KEY=6LeIxAcTAAAAAGG-vFI1TnRWxMZNFuojJ4WifJWe
+
+# URLs
+BACKEND_URL=http://localhost:8000
+FRONTEND_URL=http://localhost:5173
+```
+
+```bash Production (AWS Parameter Store)
+# Store in /tally/prod/* prefix
+/tally/prod/secret_key=<generated-secret-key>
+/tally/prod/debug=False
+/tally/prod/allowed_hosts=points.genlayer.com,app-runner-url.amazonaws.com
+/tally/prod/database_url=postgresql://user:pass@rds-endpoint:5432/points
+/tally/prod/cors_allowed_origins=https://points.genlayer.com
+/tally/prod/csrf_trusted_origins=https://points.genlayer.com
+/tally/prod/siwe_domain=points.genlayer.com
+/tally/prod/validator_contract_address=0x10eCB157734c8152f1d84D00040c8AA46052CB27
+/tally/prod/validator_rpc_url=https://zksync-os-testnet-genlayer.zksync.dev
+/tally/prod/recaptcha_public_key=<your-site-key>
+/tally/prod/recaptcha_private_key=<your-secret-key>
+/tally/prod/github_client_id=<your-client-id>
+/tally/prod/github_client_secret=<your-client-secret>
+/tally/prod/github_encryption_key=<generated-fernet-key>
+```
+</CodeGroup>
+
+## Frontend Environment Variables
+
+Location: `frontend/.env`
+
+### API Configuration
+
+<ParamField path="VITE_API_URL" type="string" required>
+  Backend API base URL.
+  
+  **Development:**
+  ```
+  VITE_API_URL=http://localhost:8000
+  ```
+  
+  **Production:**
+  ```
+  VITE_API_URL=https://api.points.genlayer.com
+  ```
+  
+  <Note>
+    Must NOT include trailing slash
+  </Note>
+</ParamField>
+
+### Application Configuration
+
+<ParamField path="VITE_APP_NAME" type="string" default="Tally">
+  Application name displayed in UI.
+  
+  ```
+  VITE_APP_NAME=GenLayer Points
+  ```
+</ParamField>
+
+<ParamField path="VITE_APP_DESCRIPTION" type="string">
+  Application description for meta tags.
+  
+  ```
+  VITE_APP_DESCRIPTION=GenLayer Testnet Program Tracking System
+  ```
+</ParamField>
+
+### Blockchain Configuration
+
+<ParamField path="VITE_VALIDATOR_RPC_URL" type="string" required>
+  GenLayer blockchain RPC endpoint (same as backend).
+  
+  ```
+  VITE_VALIDATOR_RPC_URL=https://zksync-os-testnet-genlayer.zksync.dev
+  ```
+</ParamField>
+
+<ParamField path="VITE_VALIDATOR_CONTRACT_ADDRESS" type="string" required>
+  Validator contract address (same as backend).
+  
+  ```
+  VITE_VALIDATOR_CONTRACT_ADDRESS=0x10eCB157734c8152f1d84D00040c8AA46052CB27
+  ```
+</ParamField>
+
+<ParamField path="VITE_EXPLORER_URL" type="string" required>
+  Blockchain explorer URL for linking to transactions.
+  
+  ```
+  VITE_EXPLORER_URL=https://explorer-asimov.genlayer.com
+  ```
+</ParamField>
+
+### Analytics & Monitoring
+
+<ParamField path="VITE_GOOGLE_ANALYTICS_ID" type="string">
+  Google Analytics measurement ID.
+  
+  **Development:**
+  ```
+  VITE_GOOGLE_ANALYTICS_ID=G-ZZC3YMGQL2
+  ```
+  
+  **Production:**
+  ```
+  VITE_GOOGLE_ANALYTICS_ID=G-XXXXXXXXXX
+  ```
+</ParamField>
+
+### reCAPTCHA Configuration
+
+<ParamField path="VITE_RECAPTCHA_SITE_KEY" type="string" required>
+  Google reCAPTCHA v2 site key (same as backend public key).
+  
+  **Development (test key):**
+  ```
+  VITE_RECAPTCHA_SITE_KEY=6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI
+  ```
+  
+  **Production:** Use the same site key as `RECAPTCHA_PUBLIC_KEY` in backend
+</ParamField>
+
+### Complete Frontend .env Example
+
+<CodeGroup>
+```bash Development
+# API Configuration
+VITE_API_URL=http://localhost:8000
+
+# App Configuration
+VITE_APP_NAME=GenLayer Points
+VITE_APP_DESCRIPTION=GenLayer Testnet Program Tracking System
+
+# Blockchain
+VITE_VALIDATOR_RPC_URL=https://zksync-os-testnet-genlayer.zksync.dev
+VITE_VALIDATOR_CONTRACT_ADDRESS=0x10eCB157734c8152f1d84D00040c8AA46052CB27
+VITE_EXPLORER_URL=https://explorer-asimov.genlayer.com
+
+# Analytics
+VITE_GOOGLE_ANALYTICS_ID=G-ZZC3YMGQL2
+
+# reCAPTCHA (test key)
+VITE_RECAPTCHA_SITE_KEY=6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI
+```
+
+```bash Production (AWS Amplify)
+# Set in Amplify Console > Environment variables
+VITE_API_URL=https://app-runner-url.us-east-1.awsapprunner.com
+VITE_APP_NAME=GenLayer Points
+VITE_APP_DESCRIPTION=GenLayer Testnet Program Tracking System
+VITE_VALIDATOR_RPC_URL=https://zksync-os-testnet-genlayer.zksync.dev
+VITE_VALIDATOR_CONTRACT_ADDRESS=0x10eCB157734c8152f1d84D00040c8AA46052CB27
+VITE_EXPLORER_URL=https://explorer-asimov.genlayer.com
+VITE_GOOGLE_ANALYTICS_ID=G-XXXXXXXXXX
+VITE_RECAPTCHA_SITE_KEY=<your-production-site-key>
+```
+</CodeGroup>
+
+## AWS Parameter Store
+
+### Naming Convention
+
+<Tabs>
+  <Tab title="Production">
+    **Prefix:** `/tally/prod/`
+    
+    **Example:**
+    ```
+    /tally/prod/secret_key
+    /tally/prod/database_url
+    /tally/prod/recaptcha_public_key
+    ```
+  </Tab>
+  
+  <Tab title="Development">
+    **Prefix:** `/tally-backend/dev/`
+    
+    **Example:**
+    ```
+    /tally-backend/dev/secret_key
+    /tally-backend/dev/database_url
+    /tally-backend/dev/recaptcha_public_key
+    ```
+  </Tab>
+</Tabs>
+
+### Adding Parameters
+
+```bash
+# String parameter
+aws ssm put-parameter \
+    --name "/tally/prod/debug" \
+    --value "False" \
+    --type "String"
+
+# Secure string (encrypted)
+aws ssm put-parameter \
+    --name "/tally/prod/secret_key" \
+    --value "your-secret-key" \
+    --type "SecureString"
+
+# Update existing parameter
+aws ssm put-parameter \
+    --name "/tally/prod/allowed_hosts" \
+    --value "new-domain.com,app-runner-url.amazonaws.com" \
+    --overwrite
+```
+
+### Retrieving Parameters
+
+```bash
+# Get single parameter
+aws ssm get-parameter \
+    --name "/tally/prod/secret_key" \
+    --with-decryption
+
+# Get all parameters with prefix
+aws ssm get-parameters-by-path \
+    --path "/tally/prod/" \
+    --with-decryption
+
+# List parameter names only
+aws ssm get-parameters-by-path \
+    --path "/tally/prod/" \
+    --query "Parameters[].Name"
+```
+
+### Deleting Parameters
+
+```bash
+aws ssm delete-parameter --name "/tally/prod/old_parameter"
+```
+
+## Environment-Specific Configuration
+
+### Development Environment
+
+<Accordion title="Development Checklist">
+  - [ ] `DEBUG=True`
+  - [ ] SQLite database (no `DATABASE_URL`)
+  - [ ] Localhost in `ALLOWED_HOSTS` and `CORS_ALLOWED_ORIGINS`
+  - [ ] Test reCAPTCHA keys
+  - [ ] `VITE_API_URL=http://localhost:8000`
+  - [ ] No secrets in version control
+</Accordion>
+
+### Production Environment
+
+<Accordion title="Production Checklist">
+  - [ ] `DEBUG=False` (critical!)
+  - [ ] PostgreSQL `DATABASE_URL` from RDS
+  - [ ] Production domains in `ALLOWED_HOSTS`
+  - [ ] HTTPS URLs in `CORS_ALLOWED_ORIGINS` and `CSRF_TRUSTED_ORIGINS`
+  - [ ] Real reCAPTCHA keys
+  - [ ] Strong `SECRET_KEY`
+  - [ ] All secrets in AWS Parameter Store
+  - [ ] `VITE_API_URL` points to App Runner
+  - [ ] SSL certificate configured
+</Accordion>
+
+## Security Best Practices
+
+<CardGroup cols={2}>
+  <Card title="Never Commit Secrets" icon="lock">
+    Add `.env` to `.gitignore`. Never commit API keys, passwords, or secret keys to version control.
+  </Card>
+  
+  <Card title="Use Strong Keys" icon="key">
+    Generate cryptographically secure keys:
+    ```bash
+    openssl rand -hex 32
+    ```
+  </Card>
+  
+  <Card title="Rotate Credentials" icon="rotate">
+    Regularly rotate:
+    - Database passwords
+    - API keys
+    - OAuth secrets
+  </Card>
+  
+  <Card title="Use Parameter Store" icon="aws">
+    Store production secrets in AWS Parameter Store with encryption, not in environment files.
+  </Card>
+</CardGroup>
+
+## Troubleshooting
+
+### Environment Variables Not Loading
+
+**Problem:** App can't find environment variables
+
+**Solutions:**
+
+<Steps>
+  <Step title="Check file location">
+    `.env` must be in the same directory as `manage.py` (backend) or `package.json` (frontend)
+  </Step>
+  
+  <Step title="Check file name">
+    Must be exactly `.env` (with leading dot, no extension)
+  </Step>
+  
+  <Step title="Restart server">
+    Environment variables are loaded at startup:
+    ```bash
+    # Backend
+    python manage.py runserver
+    
+    # Frontend
+    npm run dev
+    ```
+  </Step>
+  
+  <Step title="Check syntax">
+    No spaces around `=`:
+    ```bash
+    # Correct
+    DEBUG=True
+    
+    # Wrong
+    DEBUG = True
+    ```
+  </Step>
+</Steps>
+
+### CORS Errors in Production
+
+**Problem:** Frontend can't connect to backend
+
+**Solution:** Ensure matching configurations:
+
+```bash
+# Backend
+CORS_ALLOWED_ORIGINS=https://points.genlayer.com
+ALLOWED_HOSTS=points.genlayer.com,app-runner-url.amazonaws.com
+
+# Frontend
+VITE_API_URL=https://app-runner-url.us-east-1.awsapprunner.com
+```
+
+### reCAPTCHA Validation Failing
+
+**Problem:** Contribution submissions rejected
+
+**Solutions:**
+- Verify `RECAPTCHA_PUBLIC_KEY` matches `VITE_RECAPTCHA_SITE_KEY`
+- Check keys are for reCAPTCHA v2 (not v3)
+- Ensure domain is registered in reCAPTCHA admin
+- Test with Google's test keys first
+
+### Database Connection Failed
+
+**Problem:** Can't connect to PostgreSQL
+
+**Solutions:**
+- Verify `DATABASE_URL` format: `postgresql://user:pass@host:5432/db`
+- Check RDS security group allows connections
+- Verify VPC connector is configured (App Runner)
+- Test connection with `psql` command:
+  ```bash
+  psql "postgresql://user:pass@host:5432/db"
+  ```
+
+## Additional Resources
+
+<CardGroup cols={2}>
+  <Card title="Backend Setup" icon="server" href="/development/backend">
+    Django backend configuration
+  </Card>
+  <Card title="Frontend Setup" icon="browser" href="/development/frontend">
+    Svelte frontend configuration
+  </Card>
+  <Card title="Deployment" icon="rocket" href="/development/deployment">
+    AWS deployment guide
+  </Card>
+  <Card title="Authentication" icon="key" href="/development/authentication-flow">
+    SIWE authentication setup
+  </Card>
+</CardGroup>

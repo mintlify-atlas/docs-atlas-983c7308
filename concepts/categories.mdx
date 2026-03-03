@@ -1,0 +1,499 @@
+---
+title: Participant Categories
+description: Understanding the three categories - Validators, Builders, and Stewards
+---
+
+## Overview
+
+GenLayer Points organizes participants into three distinct categories based on their role in the ecosystem. Each category has its own:
+
+- **Profile Type**: Validator, Builder, or Steward profile
+- **Contribution Types**: Specific actions that earn points
+- **Leaderboard**: Category-specific rankings
+- **Journey**: Onboarding and progression path
+
+## Category Structure
+
+Categories are defined in the database:
+
+```python
+class Category(BaseModel):
+    name = 'Validator' | 'Builder' | 'Steward'
+    slug = 'validator' | 'builder' | 'steward'
+    description = "Category description"
+    profile_model = 'validators.Validator' | 'builders.Builder' | 'stewards.Steward'
+```
+
+Each category links to a specific profile model that tracks category-specific data.
+
+## Validators
+
+Validators are node operators who maintain the GenLayer network infrastructure.
+
+### Validator Profile
+
+```python
+class Validator(BaseModel):
+    user           # One-to-one with User
+    node_version   # Current node software version
+```
+
+### Validator Contributions
+
+Validators earn points through:
+
+<AccordionGroup>
+  <Accordion title="Node Running" icon="server">
+    **Points**: 10-100 per period
+    
+    Operating a GenLayer validator node consistently
+    
+    **Evidence**:
+    - Uptime reports
+    - Node address
+    - Performance metrics
+  </Accordion>
+  
+  <Accordion title="Network Upgrades" icon="arrow-up">
+    **Points**: 50-200
+    
+    Successfully upgrading node software to latest versions
+    
+    **Evidence**:
+    - Node version confirmation
+    - Upgrade completion proof
+  </Accordion>
+  
+  <Accordion title="Validator Operations" icon="gauge-high">
+    **Points**: Varies
+    
+    Advanced validator activities like:
+    - Transaction validation
+    - Block production
+    - Network participation
+    
+    **Evidence**:
+    - On-chain transaction records
+    - Block explorer links
+    - Performance dashboards
+  </Accordion>
+</AccordionGroup>
+
+### Validator Journey
+
+<Steps>
+  <Step title="Join Validator Waitlist">
+    Connect your wallet and register interest in becoming a validator
+    
+    **Reward**: Validator Waitlist contribution badge
+  </Step>
+  <Step title="Accumulate Waitlist Points">
+    Make validator-category contributions while on the waitlist:
+    - Submit network research
+    - Participate in validator discussions
+    - Help other waitlist participants
+  </Step>
+  <Step title="Set Up Node">
+    Follow the validator setup guide to deploy your node
+  </Step>
+  <Step title="Graduate to Active Validator">
+    Once your node is running and verified, receive your Validator contribution
+    
+    **Effect**: 
+    - Waitlist points frozen on graduation leaderboard
+    - You appear on active Validator leaderboard
+    - Begin earning node running points
+  </Step>
+  <Step title="Maintain Operations">
+    Continue running your node and making validator contributions
+  </Step>
+</Steps>
+
+### Validator Leaderboards
+
+Validators appear on multiple leaderboards:
+
+#### Active Validator Leaderboard
+- **Eligibility**: Have a Validator profile (graduated from waitlist)
+- **Scoring**: Sum of all validator category contributions
+- **Ranking**: By total validator points (highest first)
+
+#### Validator Waitlist Leaderboard  
+- **Eligibility**: Have validator-waitlist badge but no Validator profile
+- **Scoring**: Validator contributions + referral bonuses
+- **Ranking**: By total waitlist points (highest first)
+
+#### Validator Graduation Leaderboard
+- **Eligibility**: Graduated from waitlist to active validator
+- **Scoring**: Frozen waitlist points at graduation
+- **Ranking**: By graduation date (most recent first)
+
+<Info>
+  The graduation leaderboard preserves historical rankings. Your waitlist points are frozen when you graduate, creating a permanent record of your pre-validator contributions.
+</Info>
+
+### Validator Requirements
+
+To become and remain a validator:
+
+- **Technical Skills**: Ability to run and maintain a server
+- **Node Software**: Keep your node updated to target versions
+- **Uptime**: Maintain high availability
+- **Network Connection**: Reliable internet connection
+- **Stake**: May require staking tokens (check current requirements)
+
+## Builders
+
+Builders are developers and creators building applications, tools, and content for the GenLayer ecosystem.
+
+### Builder Profile
+
+```python
+class Builder(BaseModel):
+    user  # One-to-one with User
+```
+
+Builders have a simple profile that marks them as ecosystem developers.
+
+### Builder Contributions
+
+Builders earn points through:
+
+<AccordionGroup>
+  <Accordion title="Code Contributions" icon="code">
+    **Points**: 100-500
+    
+    Contributing code to GenLayer repositories or ecosystem projects
+    
+    **Evidence**:
+    - GitHub pull request links
+    - Commit hashes
+    - Repository links
+  </Accordion>
+  
+  <Accordion title="Smart Contracts" icon="file-contract">
+    **Points**: 200-1000
+    
+    Developing and deploying smart contracts on GenLayer
+    
+    **Evidence**:
+    - Contract address
+    - Source code repository
+    - Deployment transaction
+    - Contract documentation
+  </Accordion>
+  
+  <Accordion title="dApps & Tools" icon="window">
+    **Points**: 300-1500
+    
+    Building decentralized applications or developer tools
+    
+    **Evidence**:
+    - Live deployment URL
+    - GitHub repository
+    - Demo video or screenshots
+    - Technical documentation
+  </Accordion>
+  
+  <Accordion title="Blog Posts & Articles" icon="newspaper">
+    **Points**: 25-150
+    
+    Publishing technical content about GenLayer
+    
+    **Evidence**:
+    - Article URL
+    - Publication platform
+    - Content summary
+  </Accordion>
+  
+  <Accordion title="Documentation" icon="book">
+    **Points**: 50-300
+    
+    Creating guides, tutorials, and documentation
+    
+    **Evidence**:
+    - Documentation URL
+    - Pull request for doc changes
+    - Tutorial video or guide
+  </Accordion>
+  
+  <Accordion title="Community Support" icon="hands-helping">
+    **Points**: 10-100
+    
+    Helping other developers in Discord, forums, or GitHub
+    
+    **Evidence**:
+    - Links to support threads
+    - Discord message links
+    - Forum posts
+  </Accordion>
+</AccordionGroup>
+
+### Builder Journey
+
+<Steps>
+  <Step title="Complete Builder Welcome">
+    Connect your wallet and express interest in building on GenLayer
+    
+    **Reward**: Builder Welcome contribution
+  </Step>
+  <Step title="Complete Builder Journey">
+    Make your first substantial builder contribution
+    
+    **Reward**: Builder contribution badge
+    
+    **Effect**: Builder profile automatically created
+  </Step>
+  <Step title="Build Consistently">
+    Continue making builder contributions to climb the leaderboard
+  </Step>
+</Steps>
+
+<Tip>
+  Builder profiles are automatically created when you make non-onboarding builder contributions. You don't need to manually register as a builder!
+</Tip>
+
+### Builder Leaderboard
+
+- **Eligibility**: Have a Builder profile
+- **Scoring**: Sum of all builder category contributions
+- **Ranking**: By total builder points (highest first)
+
+### Builder Focus Areas
+
+Builders can specialize in various areas:
+
+<CardGroup cols={3}>
+  <Card title="Smart Contract Development" icon="file-code">
+    Write intelligent contracts using GenLayer's unique capabilities
+  </Card>
+  <Card title="Frontend Development" icon="browser">
+    Build user interfaces and web applications
+  </Card>
+  <Card title="Backend & APIs" icon="server">
+    Create backend services and API integrations
+  </Card>
+  <Card title="DevTools" icon="wrench">
+    Develop tools to help other builders
+  </Card>
+  <Card title="Content Creation" icon="pen">
+    Write tutorials, documentation, and educational content
+  </Card>
+  <Card title="Design & UX" icon="palette">
+    Design user experiences and visual assets
+  </Card>
+</CardGroup>
+
+## Stewards
+
+Stewards are community leaders who help manage contributions, review submissions, and guide the ecosystem.
+
+### Steward Profile
+
+```python
+class Steward(BaseModel):
+    user  # One-to-one with User
+```
+
+### Steward Permissions
+
+Stewards have granular permissions for each contribution type:
+
+```python
+class StewardPermission:
+    steward            # Which steward
+    contribution_type  # Which contribution type
+    action            # 'propose', 'accept', 'reject', 'request_more_info'
+```
+
+Permissions are assigned by administrators to control who can review what.
+
+### Steward Responsibilities
+
+<AccordionGroup>
+  <Accordion title="Review Submissions" icon="clipboard-check">
+    Evaluate contribution submissions for quality and validity
+    
+    **Tasks**:
+    - Review evidence
+    - Verify claims
+    - Assign point values
+    - Accept or reject submissions
+  </Accordion>
+  
+  <Accordion title="Propose Reviews" icon="comment">
+    Junior stewards can propose review decisions for senior stewards to approve
+    
+    **Tasks**:
+    - Suggest point values
+    - Draft acceptance/rejection reasons
+    - Request additional evidence
+  </Accordion>
+  
+  <Accordion title="Working Group Leadership" icon="users">
+    Lead working groups focused on specific ecosystem areas
+    
+    **Tasks**:
+    - Organize group activities
+    - Coordinate contributions
+    - Report progress
+  </Accordion>
+  
+  <Accordion title="Community Management" icon="handshake">
+    Help maintain a positive and productive community
+    
+    **Tasks**:
+    - Answer questions
+    - Resolve disputes
+    - Enforce guidelines
+  </Accordion>
+</AccordionGroup>
+
+### Steward Contributions
+
+Stewards earn points for their community work:
+
+- **Contribution Reviews**: Points per accepted/rejected submission
+- **Working Group Leadership**: Points for leading groups
+- **Community Moderation**: Points for moderation activities
+- **Program Improvements**: Points for improving the points system itself
+
+<Note>
+  Steward contributions are tracked but don't currently have a public leaderboard. Stewards are evaluated on review quality and community impact.
+</Note>
+
+### Working Groups
+
+```python
+class WorkingGroup:
+    name         # Group name
+    icon         # Emoji icon
+    description  # Group purpose
+    discord_url  # Discord channel link
+```
+
+Working groups organize stewards around specific focus areas like:
+- Validator support
+- Builder onboarding  
+- Content review
+- Technical documentation
+
+### Review Templates
+
+Stewards can use templates for common review responses:
+
+```python
+class ReviewTemplate:
+    label  # "Insufficient evidence"
+    text   # Full template message
+```
+
+Templates ensure consistent communication with participants.
+
+### Becoming a Steward
+
+Stewards are typically selected by the GenLayer Foundation based on:
+
+- **Community Involvement**: Active participation and helpfulness
+- **Technical Knowledge**: Understanding of GenLayer and blockchain technology
+- **Communication Skills**: Ability to provide clear, constructive feedback
+- **Time Commitment**: Availability to review submissions regularly
+
+<Info>
+  Steward roles are currently invitation-only. Demonstrate strong community involvement as a Validator or Builder to be considered.
+</Info>
+
+## Cross-Category Participation
+
+Participants can belong to multiple categories:
+
+### Example Scenarios
+
+**Validator + Builder**
+- Run a validator node (Validator contributions)
+- Build validator monitoring tools (Builder contributions)
+- Appear on both Validator and Builder leaderboards
+
+**Builder + Steward**
+- Develop applications (Builder contributions)
+- Review other builders' submissions (Steward activities)
+- Earn points in Builder category while serving as a Steward
+
+**Validator + Steward**
+- Operate validator infrastructure (Validator contributions)
+- Help review validator-related submissions (Steward activities)
+- Mentor waitlist participants
+
+<Tip>
+  Multi-category participation is encouraged! Your contributions and points are tracked separately for each category.
+</Tip>
+
+## Category Comparison
+
+| Aspect | Validators | Builders | Stewards |
+|--------|-----------|----------|----------|
+| **Primary Focus** | Node operations | Development & content | Community management |
+| **Technical Skills** | Server administration | Programming | Evaluation & communication |
+| **Time Commitment** | Ongoing (24/7 uptime) | Project-based | Regular review sessions |
+| **Entry Barrier** | Waitlist + node setup | Low (start contributing) | Invitation only |
+| **Leaderboard** | ✅ Yes (2 types) | ✅ Yes | ❌ No (internal tracking) |
+| **Referral Bonuses** | ✅ Yes | ✅ Yes | ✅ Yes |
+| **Profile Auto-Creation** | ❌ No (manual graduation) | ✅ Yes | ❌ No (admin assigned) |
+
+## Choosing Your Category
+
+<CardGroup cols={3}>
+  <Card title="Choose Validator If..." icon="server">
+    - You have server management skills
+    - You want to operate infrastructure
+    - You can commit to high uptime
+    - You're interested in network security
+  </Card>
+  <Card title="Choose Builder If..." icon="code">
+    - You're a developer or creator
+    - You want to build applications
+    - You enjoy writing documentation
+    - You create technical content
+  </Card>
+  <Card title="Become a Steward When..." icon="shield">
+    - You're invited by the Foundation
+    - You have strong community involvement
+    - You can commit to regular reviews
+    - You understand the ecosystem well
+  </Card>
+</CardGroup>
+
+## Category Stats
+
+View category statistics on the platform:
+
+- **Total Participants**: Count per category
+- **Total Points Awarded**: Sum of all contributions
+- **Active Contributors**: Participants with recent contributions
+- **Contribution Breakdown**: Points by contribution type
+
+These stats help you understand where the ecosystem needs contributors most.
+
+## Common Questions
+
+<AccordionGroup>
+  <Accordion title="Can I switch categories?">
+    You can't switch - but you can participate in multiple categories simultaneously! Each has its own profile and point tracking.
+  </Accordion>
+  
+  <Accordion title="Do I need to choose a category when I sign up?">
+    No. Your category is determined by the contributions you make. Submit a validator contribution to join the validator track, or a builder contribution to join the builder track.
+  </Accordion>
+  
+  <Accordion title="Can I be on multiple leaderboards?">
+    Yes! If you have both Validator and Builder profiles, you'll appear on both leaderboards with separate point totals.
+  </Accordion>
+  
+  <Accordion title="How do I become a Steward?">
+    Stewards are selected by the GenLayer Foundation. Focus on being an active, helpful community member as a Validator or Builder to be considered.
+  </Accordion>
+  
+  <Accordion title="What if I want to change my focus area?">
+    Just start making contributions in your new area of focus! There's no formal process to change - your participation determines your categories.
+  </Accordion>
+</AccordionGroup>

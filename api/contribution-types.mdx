@@ -1,0 +1,505 @@
+---
+title: 'Contribution Types'
+description: 'Contribution type definitions, validation, and statistics'
+---
+
+## Overview
+
+Contribution types define the categories of activities that earn points in the GenLayer Points system. Each type belongs to a category (Builder, Validator, or Steward) and has point ranges, multipliers, and submission rules.
+
+## List Contribution Types
+
+Get all available contribution types with filtering.
+
+```bash cURL
+curl "https://tally.genlayer.com/api/v1/contribution-types/?category=builder&is_submittable=true"
+```
+
+### Query Parameters
+
+<ParamField query="category" type="string">
+  Filter by category: `builder`, `validator`, or `steward`
+</ParamField>
+
+<ParamField query="is_submittable" type="boolean">
+  Filter by whether users can submit this type (`true` or `false`)
+</ParamField>
+
+<ParamField query="search" type="string">
+  Search by name or description
+</ParamField>
+
+<ParamField query="ordering" type="string">
+  Order by: `name`, `created_at`, `-name`, `-created_at`
+</ParamField>
+
+### Response
+
+<Expandable title="Contribution Type Schema">
+<ResponseField name="id" type="integer">
+  Contribution type ID
+</ResponseField>
+
+<ResponseField name="name" type="string">
+  Type name (e.g., "Smart Contract Deploy")
+</ResponseField>
+
+<ResponseField name="slug" type="string">
+  URL-safe identifier (e.g., "smart-contract-deploy")
+</ResponseField>
+
+<ResponseField name="description" type="string">
+  Type description
+</ResponseField>
+
+<ResponseField name="category" type="string">
+  Category slug: `builder`, `validator`, or `steward`
+</ResponseField>
+
+<ResponseField name="min_points" type="integer">
+  Minimum points that can be awarded
+</ResponseField>
+
+<ResponseField name="max_points" type="integer">
+  Maximum points that can be awarded
+</ResponseField>
+
+<ResponseField name="current_multiplier" type="decimal">
+  Current global multiplier value
+</ResponseField>
+
+<ResponseField name="is_submittable" type="boolean">
+  Whether users can submit this type
+</ResponseField>
+
+<ResponseField name="examples" type="array">
+  Example entries for this type
+</ResponseField>
+
+<ResponseField name="created_at" type="string">
+  Creation timestamp
+</ResponseField>
+
+<ResponseField name="updated_at" type="string">
+  Last update timestamp
+</ResponseField>
+</Expandable>
+
+```json
+[
+  {
+    "id": 5,
+    "name": "Smart Contract Deploy",
+    "slug": "smart-contract-deploy",
+    "description": "Deploy an intelligent contract on GenLayer testnet",
+    "category": "builder",
+    "min_points": 50,
+    "max_points": 200,
+    "current_multiplier": 1.5,
+    "is_submittable": true,
+    "examples": [
+      "First contract deployment",
+      "DeFi protocol contract",
+      "NFT marketplace contract"
+    ],
+    "created_at": "2024-01-01T00:00:00Z",
+    "updated_at": "2024-01-15T10:00:00Z"
+  },
+  {
+    "id": 8,
+    "name": "Community Content",
+    "slug": "community-content",
+    "description": "Create blog posts, tutorials, or educational content",
+    "category": "builder",
+    "min_points": 20,
+    "max_points": 100,
+    "current_multiplier": 1.0,
+    "is_submittable": true,
+    "examples": [
+      "Tutorial blog post",
+      "Video walkthrough",
+      "Documentation contribution"
+    ],
+    "created_at": "2024-01-01T00:00:00Z",
+    "updated_at": "2024-01-10T09:00:00Z"
+  }
+]
+```
+
+## Get Single Contribution Type
+
+Retrieve details for a specific contribution type.
+
+```bash cURL
+curl https://tally.genlayer.com/api/v1/contribution-types/5/
+```
+
+### Response
+
+Returns a single contribution type object with the same schema as the list endpoint.
+
+## Get Type Statistics
+
+Get aggregated statistics for all contribution types.
+
+```bash cURL
+curl "https://tally.genlayer.com/api/v1/contribution-types/statistics/?category=builder"
+```
+
+### Query Parameters
+
+<ParamField query="category" type="string">
+  Filter by category (optional)
+</ParamField>
+
+### Response
+
+<Expandable title="Statistics Schema">
+<ResponseField name="id" type="integer">
+  Contribution type ID
+</ResponseField>
+
+<ResponseField name="name" type="string">
+  Type name
+</ResponseField>
+
+<ResponseField name="description" type="string">
+  Type description
+</ResponseField>
+
+<ResponseField name="min_points" type="integer">
+  Minimum points
+</ResponseField>
+
+<ResponseField name="max_points" type="integer">
+  Maximum points
+</ResponseField>
+
+<ResponseField name="count" type="integer">
+  Total number of contributions of this type
+</ResponseField>
+
+<ResponseField name="participants_count" type="integer">
+  Number of unique users with this contribution type
+</ResponseField>
+
+<ResponseField name="last_earned" type="string">
+  Date when this type was last earned
+</ResponseField>
+
+<ResponseField name="total_points_given" type="integer">
+  Sum of all frozen_global_points for this type
+</ResponseField>
+
+<ResponseField name="current_multiplier" type="decimal">
+  Current global multiplier
+</ResponseField>
+
+<ResponseField name="is_submittable" type="boolean">
+  Whether users can submit
+</ResponseField>
+</Expandable>
+
+```json
+[
+  {
+    "id": 5,
+    "name": "Smart Contract Deploy",
+    "description": "Deploy an intelligent contract",
+    "min_points": 50,
+    "max_points": 200,
+    "count": 150,
+    "participants_count": 45,
+    "last_earned": "2024-03-01T15:00:00Z",
+    "total_points_given": 22500,
+    "current_multiplier": 1.5,
+    "is_submittable": true
+  },
+  {
+    "id": 8,
+    "name": "Community Content",
+    "description": "Create educational content",
+    "min_points": 20,
+    "max_points": 100,
+    "count": 85,
+    "participants_count": 30,
+    "last_earned": "2024-02-28T12:00:00Z",
+    "total_points_given": 6800,
+    "current_multiplier": 1.0,
+    "is_submittable": true
+  }
+]
+```
+
+## Get Top Contributors
+
+Get the top 10 contributors for a specific contribution type.
+
+```bash cURL
+curl https://tally.genlayer.com/api/v1/contribution-types/5/top_contributors/
+```
+
+### Response
+
+<ResponseField name="id" type="integer">
+  User ID
+</ResponseField>
+
+<ResponseField name="name" type="string">
+  User name
+</ResponseField>
+
+<ResponseField name="address" type="string">
+  Ethereum address
+</ResponseField>
+
+<ResponseField name="profile_image_url" type="string">
+  Profile image URL
+</ResponseField>
+
+<ResponseField name="total_points" type="integer">
+  Total points earned for this type
+</ResponseField>
+
+<ResponseField name="contribution_count" type="integer">
+  Number of contributions of this type
+</ResponseField>
+
+```json
+[
+  {
+    "id": 42,
+    "name": "Alice Builder",
+    "address": "0x1234567890abcdef1234567890abcdef12345678",
+    "profile_image_url": "https://res.cloudinary.com/.../profile.jpg",
+    "total_points": 1500,
+    "contribution_count": 15
+  },
+  {
+    "id": 10,
+    "name": "Bob Developer",
+    "address": "0xabcdef1234567890abcdef1234567890abcdef12",
+    "profile_image_url": "https://res.cloudinary.com/.../bob.jpg",
+    "total_points": 1200,
+    "contribution_count": 12
+  }
+]
+```
+
+## Get Recent Contributions
+
+Get the last 10 contributions for a specific contribution type.
+
+```bash cURL
+curl https://tally.genlayer.com/api/v1/contribution-types/5/recent_contributions/
+```
+
+### Response
+
+Returns an array of contribution objects (using lightweight serializer).
+
+```json
+[
+  {
+    "id": 1,
+    "user": {
+      "id": 42,
+      "name": "Alice Builder",
+      "address": "0x1234..."
+    },
+    "contribution_type": {
+      "id": 5,
+      "name": "Smart Contract Deploy"
+    },
+    "points": 100,
+    "frozen_global_points": 150,
+    "contribution_date": "2024-01-20T10:00:00Z"
+  }
+]
+```
+
+## Get Type Highlights
+
+Get active highlights for a specific contribution type.
+
+```bash cURL
+curl "https://tally.genlayer.com/api/v1/contribution-types/5/highlights/?limit=5"
+```
+
+### Query Parameters
+
+<ParamField query="limit" type="integer" default="5">
+  Number of highlights to return
+</ParamField>
+
+### Response
+
+Returns an array of highlight objects.
+
+```json
+[
+  {
+    "id": 1,
+    "title": "First Smart Contract",
+    "description": "Alice deployed her first intelligent contract",
+    "user_name": "Alice Builder",
+    "user_address": "0x1234...",
+    "contribution_points": 150,
+    "contribution_date": "2024-01-20T10:00:00Z"
+  }
+]
+```
+
+## Common Contribution Types
+
+### Builder Category
+
+<AccordionGroup>
+  <Accordion title="builder-welcome" icon="hand-wave">
+    **Points:** 20  
+    **Submittable:** No (auto-awarded)  
+    **Description:** Welcome contribution for starting builder journey
+  </Accordion>
+
+  <Accordion title="builder" icon="hammer">
+    **Points:** 50  
+    **Submittable:** No (auto-awarded)  
+    **Description:** Awarded when completing builder journey
+  </Accordion>
+
+  <Accordion title="smart-contract-deploy" icon="code">
+    **Points:** 50-200  
+    **Submittable:** Yes  
+    **Description:** Deploy an intelligent contract on testnet
+  </Accordion>
+
+  <Accordion title="community-content" icon="pen">
+    **Points:** 20-100  
+    **Submittable:** Yes  
+    **Description:** Create tutorials, blog posts, or educational content
+  </Accordion>
+</AccordionGroup>
+
+### Validator Category
+
+<AccordionGroup>
+  <Accordion title="validator-waitlist" icon="clock">
+    **Points:** 20  
+    **Submittable:** No (auto-awarded)  
+    **Description:** Join the validator waitlist
+  </Accordion>
+
+  <Accordion title="validator" icon="shield-check">
+    **Points:** 100  
+    **Submittable:** No (auto-awarded)  
+    **Description:** Become an active validator
+  </Accordion>
+
+  <Accordion title="node-running" icon="server">
+    **Points:** 10-50  
+    **Submittable:** No (auto-tracked)  
+    **Description:** Run a validator node
+  </Accordion>
+
+  <Accordion title="uptime" icon="chart-line">
+    **Points:** 5-20  
+    **Submittable:** No (auto-tracked)  
+    **Description:** Maintain node uptime
+  </Accordion>
+</AccordionGroup>
+
+## Validation Rules
+
+### Point Ranges
+
+- Points must be between `min_points` and `max_points`
+- Stewards assign exact points during review
+- Points are multiplied by current multiplier to get `frozen_global_points`
+
+### Category Access
+
+<CodeGroup>
+```json Builder Required
+{
+  "error": "You must complete the Builder Welcome journey before submitting builder contributions."
+}
+```
+
+```json Validator Required
+{
+  "error": "You must complete the Validator Waitlist journey before submitting validator contributions."
+}
+```
+</CodeGroup>
+
+### Submittability
+
+- `is_submittable: false` types cannot be submitted by users
+- These are typically auto-awarded (e.g., builder-welcome, validator)
+- Attempting to submit non-submittable types returns 400 error
+
+## Multipliers
+
+Each contribution type has a global multiplier that affects points calculation:
+
+```
+frozen_global_points = base_points × current_multiplier
+```
+
+**Example:**
+- Type: "Smart Contract Deploy"
+- Base points: 100
+- Current multiplier: 1.5
+- Frozen global points: 150
+
+Multipliers can change over time, but existing contributions keep their frozen points.
+
+## Examples in Practice
+
+### Check Available Types for Submission
+
+```javascript
+const response = await fetch(
+  'https://tally.genlayer.com/api/v1/contribution-types/?is_submittable=true&category=builder'
+);
+const types = await response.json();
+
+// Show types in submission form
+types.forEach(type => {
+  console.log(`${type.name}: ${type.min_points}-${type.max_points} points`);
+  console.log(`Examples: ${type.examples.join(', ')}`);
+});
+```
+
+### Get Statistics for Dashboard
+
+```javascript
+const response = await fetch(
+  'https://tally.genlayer.com/api/v1/contribution-types/statistics/?category=builder'
+);
+const stats = await response.json();
+
+stats.forEach(stat => {
+  console.log(`${stat.name}: ${stat.count} contributions, ${stat.participants_count} participants`);
+});
+```
+
+## Best Practices
+
+1. **Cache type data** - Types rarely change
+2. **Show examples** to users when submitting
+3. **Validate points** before submission
+4. **Check category requirements** before allowing submission
+5. **Display current multiplier** to show potential points
+6. **Filter by is_submittable** for user-facing forms
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Submit Contribution" icon="paper-plane" href="/api/contributions">
+    Learn how to submit contributions
+  </Card>
+  <Card title="View Statistics" icon="chart-bar" href="/api/leaderboard">
+    Access leaderboard and stats
+  </Card>
+</CardGroup>

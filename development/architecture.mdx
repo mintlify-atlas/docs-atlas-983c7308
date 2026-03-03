@@ -1,0 +1,590 @@
+---
+title: 'System Architecture'
+description: 'Overview of the GenLayer Points platform architecture and design patterns'
+---
+
+## Architecture Overview
+
+GenLayer Points is a full-stack web application built with a **Django REST API backend** and a **Svelte 5 frontend**, connected through RESTful APIs. The system uses blockchain integration for authentication and validator data.
+
+```mermaid
+graph TB
+    subgraph "Frontend Layer"
+        UI[Svelte 5 SPA]
+        Router[svelte-spa-router]
+        Store[State Management]
+        Web3[Web3 Integration]
+    end
+    
+    subgraph "API Layer"
+        REST[Django REST Framework]
+        Auth[SIWE Authentication]
+        CORS[CORS Middleware]
+    end
+    
+    subgraph "Business Logic Layer"
+        Users[User Management]
+        Contrib[Contribution Tracking]
+        Lead[Leaderboard System]
+        Valid[Validator Profiles]
+        Build[Builder Profiles]
+        Stew[Steward Management]
+    end
+    
+    subgraph "Data Layer"
+        DB[(PostgreSQL/SQLite)]
+        Cache[Session Store]
+    end
+    
+    subgraph "External Services"
+        Chain[GenLayer Blockchain]
+        reCAPTCHA[Google reCAPTCHA]
+        GitHub[GitHub OAuth]
+    end
+    
+    UI --> Router
+    Router --> Store
+    UI --> Web3
+    Store --> REST
+    Web3 --> Auth
+    REST --> CORS
+    CORS --> Auth
+    Auth --> Users
+    REST --> Contrib
+    REST --> Lead
+    REST --> Valid
+    REST --> Build
+    REST --> Stew
+    Users --> DB
+    Contrib --> DB
+    Lead --> DB
+    Valid --> DB
+    Build --> DB
+    Stew --> DB
+    Auth --> Cache
+    Valid --> Chain
+    Auth --> Chain
+    Contrib --> reCAPTCHA
+    Users --> GitHub
+```
+
+## Technology Stack
+
+### Frontend
+
+<CardGroup cols={2}>
+  <Card title="Svelte 5" icon="code">
+    Modern reactive UI framework with runes mode for optimal performance and developer experience.
+  </Card>
+  <Card title="Vite" icon="bolt">
+    Fast build tool with hot module replacement and optimized production builds.
+  </Card>
+  <Card title="Tailwind CSS" icon="palette">
+    Utility-first CSS framework for rapid UI development with consistent styling.
+  </Card>
+  <Card title="Axios" icon="arrows-left-right">
+    HTTP client for API communication with interceptors for auth and error handling.
+  </Card>
+</CardGroup>
+
+### Backend
+
+<CardGroup cols={2}>
+  <Card title="Django 4.2+" icon="python">
+    Robust web framework with ORM, admin interface, and extensive ecosystem.
+  </Card>
+  <Card title="Django REST Framework" icon="server">
+    Powerful toolkit for building Web APIs with serialization and viewsets.
+  </Card>
+  <Card title="PostgreSQL" icon="database">
+    Production database with ACID compliance and advanced features.
+  </Card>
+  <Card title="SIWE" icon="ethereum">
+    Sign-In With Ethereum for decentralized authentication.
+  </Card>
+</CardGroup>
+
+### Infrastructure
+
+- **AWS App Runner** - Managed container service for backend
+- **AWS Amplify** - Frontend hosting with CI/CD
+- **AWS RDS** - Managed PostgreSQL database
+- **Docker** - Containerization for consistent deployments
+
+## Component Architecture
+
+### Backend Components
+
+#### Django Apps Structure
+
+Each Django app follows the **Model-View-Serializer** pattern:
+
+```python
+app/
+├── models.py         # Data models
+├── views.py          # API viewsets
+├── serializers.py    # Data serialization
+├── admin.py          # Admin configuration
+├── urls.py           # URL routing
+├── tests/            # Test suite
+└── migrations/       # Database migrations
+```
+
+#### Core Apps
+
+<Tabs>
+  <Tab title="users">
+    **Purpose:** User management and authentication
+    
+    **Key Models:**
+    - `User` - Custom user model with email auth and Ethereum address
+    
+    **Responsibilities:**
+    - User registration and profile management
+    - Ethereum address linking
+    - GitHub OAuth integration
+    - Referral system
+    
+    **API Endpoints:**
+    - `/api/v1/users/me/` - Current user profile
+    - `/api/v1/users/by-address/{address}/` - User lookup
+  </Tab>
+  
+  <Tab title="contributions">
+    **Purpose:** Contribution tracking and validation
+    
+    **Key Models:**
+    - `ContributionType` - Categories of contributions
+    - `Contribution` - Actual contribution records
+    - `SubmittedContribution` - Pending submissions
+    - `Evidence` - Supporting evidence (URLs, descriptions)
+    
+    **Responsibilities:**
+    - Contribution type management
+    - Submission workflow
+    - Evidence validation
+    - Point calculation with multipliers
+    - reCAPTCHA spam prevention
+    
+    **API Endpoints:**
+    - `/api/v1/contributions/` - CRUD operations
+    - `/api/v1/contribution-types/` - Type management
+  </Tab>
+  
+  <Tab title="leaderboard">
+    **Purpose:** Rankings and point calculations
+    
+    **Key Models:**
+    - `LeaderboardEntry` - User rankings per category
+    - `GlobalLeaderboardMultiplier` - Time-based multipliers
+    - `ReferralPoints` - Referral reward tracking
+    
+    **Responsibilities:**
+    - Leaderboard calculations
+    - Rank updates
+    - Multiplier management
+    - Referral point tracking (10% of referred users)
+    
+    **API Endpoints:**
+    - `/api/v1/leaderboard/` - Rankings
+    - `/api/v1/leaderboard/stats/` - Statistics
+  </Tab>
+  
+  <Tab title="validators">
+    **Purpose:** Validator profiles and blockchain integration
+    
+    **Key Models:**
+    - `Validator` - Validator profile with node version
+    
+    **Responsibilities:**
+    - Node version tracking
+    - Blockchain validator data sync
+    - Contract interaction
+    
+    **Integration:**
+    - Connects to GenLayer blockchain RPC
+    - Validates node upgrades
+  </Tab>
+  
+  <Tab title="builders">
+    **Purpose:** Builder profiles and project tracking
+    
+    **Key Models:**
+    - `Builder` - Builder profile
+    
+    **Responsibilities:**
+    - Builder journey completion
+    - Project submissions
+    - Builder-specific contributions
+  </Tab>
+  
+  <Tab title="stewards">
+    **Purpose:** Steward management and review workflow
+    
+    **Key Models:**
+    - `Steward` - Steward profile with permissions
+    
+    **Responsibilities:**
+    - Submission review
+    - Proposal workflow
+    - CRM notes
+    - Assignment management
+  </Tab>
+</Tabs>
+
+### Frontend Components
+
+#### Component Hierarchy
+
+```
+App.svelte (Root)
+├── Navbar.svelte (Global navigation)
+├── Sidebar.svelte (Category navigation)
+├── ToastContainer.svelte (Notifications)
+└── Router (Page components)
+    ├── Overview.svelte
+    ├── TestnetAsimov.svelte
+    ├── Leaderboard.svelte
+    │   └── LeaderboardTable.svelte
+    ├── Profile.svelte
+    │   ├── UserContributions.svelte
+    │   └── ValidatorStatus.svelte
+    └── SubmitContribution.svelte
+```
+
+#### State Management
+
+**Svelte Stores** for global state:
+
+- `authState` - Authentication status and wallet address
+- `userStore` - Current logged-in user data
+- `toastStore` - Notification queue
+
+**Reactive State ($state)** for component-local state
+
+**Derived State ($derived)** for computed values
+
+## Data Flow
+
+### Contribution Submission Flow
+
+```mermaid
+sequenceDiagram
+    participant User
+    participant Frontend
+    participant reCAPTCHA
+    participant Backend
+    participant Database
+    participant Steward
+    
+    User->>Frontend: Fill contribution form
+    Frontend->>reCAPTCHA: Request verification
+    reCAPTCHA->>Frontend: Return token
+    User->>Frontend: Submit form
+    Frontend->>Backend: POST /api/v1/contributions/
+    Backend->>reCAPTCHA: Verify token
+    reCAPTCHA->>Backend: Token valid
+    Backend->>Database: Create SubmittedContribution
+    Database->>Backend: Return submission
+    Backend->>Frontend: 201 Created
+    Frontend->>User: Show success toast
+    
+    Steward->>Backend: Review submission
+    Backend->>Database: Update state to 'accepted'
+    Backend->>Database: Create Contribution with points
+    Database->>Backend: Return contribution
+    Backend->>Database: Update LeaderboardEntry
+    Backend->>Frontend: Notify user
+```
+
+### Authentication Flow
+
+```mermaid
+sequenceDiagram
+    participant User
+    participant Frontend
+    participant MetaMask
+    participant Backend
+    participant Blockchain
+    
+    User->>Frontend: Click "Connect Wallet"
+    Frontend->>MetaMask: Request connection
+    MetaMask->>User: Approve connection
+    MetaMask->>Frontend: Return address
+    Frontend->>Backend: GET /api/auth/nonce/
+    Backend->>Frontend: Return nonce
+    Frontend->>MetaMask: Request signature
+    MetaMask->>User: Sign message
+    User->>MetaMask: Approve signature
+    MetaMask->>Frontend: Return signed message
+    Frontend->>Backend: POST /api/auth/login/
+    Backend->>Backend: Verify signature
+    Backend->>Backend: Create session
+    Backend->>Frontend: Set session cookie
+    Frontend->>Backend: GET /api/v1/users/me/
+    Backend->>Frontend: Return user data
+    Frontend->>User: Show authenticated UI
+```
+
+### Leaderboard Calculation
+
+```mermaid
+graph LR
+    A[Contribution Created] --> B[Get Active Multiplier]
+    B --> C[Calculate: points × multiplier]
+    C --> D[Store frozen_global_points]
+    D --> E[Update LeaderboardEntry]
+    E --> F{Has Referrer?}
+    F -->|Yes| G[Update ReferralPoints]
+    F -->|No| H[End]
+    G --> I[Update Referrer's Leaderboard]
+    I --> J[Recalculate Ranks]
+    H --> J
+```
+
+## Key Design Patterns
+
+### Backend Patterns
+
+#### 1. Base Model Pattern
+
+All models inherit from `BaseModel` for automatic timestamps:
+
+```python
+from utils.models import BaseModel
+
+class Contribution(BaseModel):
+    # Automatically includes:
+    # - created_at
+    # - updated_at
+    pass
+```
+
+#### 2. Context-Aware Serialization
+
+Optimize API performance with light serializers:
+
+```python
+class LightUserSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = User
+        fields = ['id', 'email', 'name']  # Minimal fields
+
+class UserSerializer(serializers.ModelSerializer):
+    # Check context to determine which nested serializer to use
+    contributions = serializers.SerializerMethodField()
+    
+    def get_contributions(self, obj):
+        use_light = self.context.get('use_light_serializers', False)
+        if use_light:
+            return LightContributionSerializer(obj.contributions, many=True).data
+        return ContributionSerializer(obj.contributions, many=True).data
+```
+
+#### 3. Signal-Based Updates
+
+Automatic leaderboard updates via Django signals:
+
+```python
+@receiver(post_save, sender=Contribution)
+def update_leaderboard_on_contribution(sender, instance, created, **kwargs):
+    if created:
+        update_user_leaderboard_entries(instance.user)
+        if instance.user.referred_by:
+            update_referrer_points(instance)
+```
+
+#### 4. Frozen Points Pattern
+
+Points are calculated once and frozen to prevent retroactive changes:
+
+```python
+class Contribution(BaseModel):
+    points = PositiveIntegerField()
+    multiplier_at_creation = DecimalField()  # Locked at creation
+    frozen_global_points = PositiveIntegerField()  # Never changes
+    
+    def save(self, *args, **kwargs):
+        if not self.pk:  # New contribution
+            multiplier = get_active_multiplier()
+            self.frozen_global_points = self.points * multiplier
+        super().save(*args, **kwargs)
+```
+
+### Frontend Patterns
+
+#### 1. Component Composition
+
+Reusable components with props:
+
+```javascript
+// Parent
+<LeaderboardTable entries={data} type="validator" />
+
+// Child component
+let { entries, type } = $props();
+```
+
+#### 2. Store Pattern
+
+Global state with Svelte stores:
+
+```javascript
+// userStore.js
+import { writable } from 'svelte/store';
+
+function createUserStore() {
+  const { subscribe, set, update } = writable(null);
+  
+  return {
+    subscribe,
+    loadUser: async () => {
+      const user = await api.getCurrentUser();
+      set(user);
+    },
+    updateUser: (updates) => update(u => ({ ...u, ...updates })),
+    clearUser: () => set(null)
+  };
+}
+
+export const userStore = createUserStore();
+```
+
+#### 3. API Client Pattern
+
+Centralized API with interceptors:
+
+```javascript
+const apiClient = axios.create({
+  baseURL: API_BASE_URL,
+  withCredentials: true
+});
+
+// Request interceptor
+apiClient.interceptors.request.use(config => {
+  // Add auth headers
+  return config;
+});
+
+// Response interceptor
+apiClient.interceptors.response.use(
+  response => response,
+  error => {
+    if (error.response?.status === 401) {
+      // Handle auth errors
+    }
+    return Promise.reject(error);
+  }
+);
+```
+
+## Security Architecture
+
+### Authentication
+
+- **SIWE (Sign-In With Ethereum)** for wallet-based auth
+- **Session cookies** (httpOnly, secure, sameSite)
+- **CSRF protection** for state-changing operations
+- **No JWT in localStorage** (security best practice)
+
+### Authorization
+
+- **Django permissions** for admin operations
+- **Object-level permissions** for user-owned resources
+- **Steward roles** for submission review
+
+### Input Validation
+
+- **Django model validation** at database level
+- **DRF serializer validation** at API level
+- **Frontend validation** for user experience
+- **reCAPTCHA v2** for spam prevention
+
+### Data Protection
+
+- **Environment variables** for secrets
+- **AWS Parameter Store** for production config
+- **HTTPS only** in production
+- **CORS configuration** for API access control
+
+## Performance Considerations
+
+### Backend Optimizations
+
+1. **Query Optimization**
+   - `select_related()` for ForeignKey/OneToOne
+   - `prefetch_related()` for reverse/ManyToMany
+   - Database indexing on frequently queried fields
+
+2. **Serialization**
+   - Light serializers for list views
+   - Full serializers for detail views
+   - Conditional field inclusion
+
+3. **Caching**
+   - Session caching
+   - QuerySet caching where appropriate
+
+### Frontend Optimizations
+
+1. **Code Splitting**
+   - Route-based lazy loading
+   - Dynamic imports for large components
+
+2. **Asset Optimization**
+   - Vite's automatic code splitting
+   - Image optimization
+   - CSS purging with Tailwind
+
+3. **State Management**
+   - Minimize store subscriptions
+   - Use derived state for computed values
+   - Debounce API calls
+
+## Scalability
+
+### Horizontal Scaling
+
+- **Stateless backend** - Can run multiple instances
+- **Load balancer** - AWS Application Load Balancer
+- **Database connection pooling** - pgBouncer for PostgreSQL
+
+### Vertical Scaling
+
+- **Database optimization** - Indexes, query optimization
+- **App Runner auto-scaling** - Based on CPU/memory
+- **RDS scaling** - Upgrade instance types as needed
+
+## Monitoring & Logging
+
+### Backend Logging
+
+```python
+from tally.middleware.logging_utils import get_app_logger
+
+logger = get_app_logger('contributions')
+logger.info('Contribution created', extra={'user_id': user.id})
+```
+
+### Error Tracking
+
+- Django error emails in production
+- Structured logging for debugging
+- API error responses with details
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Data Model" icon="database" href="/development/data-model">
+    Detailed database schema
+  </Card>
+  <Card title="Authentication Flow" icon="key" href="/development/authentication-flow">
+    SIWE implementation details
+  </Card>
+  <Card title="Deployment" icon="rocket" href="/development/deployment">
+    AWS deployment guide
+  </Card>
+  <Card title="Environment Variables" icon="gear" href="/development/environment-variables">
+    Configuration reference
+  </Card>
+</CardGroup>

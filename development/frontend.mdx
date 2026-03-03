@@ -1,0 +1,477 @@
+---
+title: 'Frontend Setup'
+description: 'Svelte 5 frontend development environment setup'
+---
+
+## Overview
+
+The frontend is built with **Svelte 5** using the new runes mode, providing a modern reactive UI for the GenLayer Points platform.
+
+**Tech Stack:**
+- Svelte 5 (runes mode)
+- Vite (build tool)
+- Tailwind CSS (styling)
+- svelte-spa-router (routing)
+- Axios (API client)
+- wagmi/viem (Web3 wallet integration)
+
+## Installation
+
+<Steps>
+  <Step title="Navigate to frontend directory">
+    ```bash
+    cd frontend
+    ```
+  </Step>
+
+  <Step title="Activate Python environment">
+    <Warning>
+      **Important:** The frontend requires the Python virtual environment to be activated first because the project uses `nodeenv` to manage Node.js.
+    </Warning>
+    
+    ```bash
+    source ../backend/env/bin/activate
+    ```
+  </Step>
+
+  <Step title="Install dependencies">
+    ```bash
+    npm install
+    ```
+  </Step>
+
+  <Step title="Configure environment">
+    Create `.env` file:
+    ```bash
+    cp .env.example .env
+    ```
+    
+    Edit with your configuration:
+    ```bash
+    VITE_API_URL=http://localhost:8000
+    VITE_VALIDATOR_RPC_URL=https://zksync-os-testnet-genlayer.zksync.dev
+    VITE_VALIDATOR_CONTRACT_ADDRESS=0x10eCB157734c8152f1d84D00040c8AA46052CB27
+    VITE_EXPLORER_URL=https://explorer-asimov.genlayer.com
+    VITE_RECAPTCHA_SITE_KEY=6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI
+    ```
+  </Step>
+
+  <Step title="Start development server">
+    ```bash
+    npm run dev
+    ```
+    
+    The app will be available at http://localhost:5173
+  </Step>
+</Steps>
+
+## Dependencies
+
+Key packages from `package.json`:
+
+```json
+{
+  "dependencies": {
+    "svelte": "5.32.1",              // UI framework
+    "svelte-spa-router": "^4.0.0",   // Client-side routing
+    "axios": "^1.6.2",               // HTTP client
+    "@wagmi/core": "^2.17.2",        // Web3 wallet connection
+    "viem": "^2.30.0",               // Ethereum utilities
+    "ethers": "^6.14.1",             // Ethereum library
+    "chart.js": "^4.5.0",            // Charts
+    "marked": "^16.3.0",             // Markdown rendering
+    "date-fns": "^2.30.0"            // Date utilities
+  },
+  "devDependencies": {
+    "vite": "^5.0.0",                // Build tool
+    "tailwindcss": "^3.3.5",         // CSS framework
+    "vitest": "^0.34.6",             // Testing
+    "@testing-library/svelte": "^4.2.3"
+  }
+}
+```
+
+## Project Structure
+
+```
+frontend/src/
+├── components/          # Reusable UI components
+│   ├── Navbar.svelte   # Top navigation
+│   ├── Sidebar.svelte  # Side navigation
+│   ├── AuthButton.svelte
+│   ├── LeaderboardTable.svelte
+│   ├── ContributionsList.svelte
+│   └── ...
+├── routes/             # Page components
+│   ├── Overview.svelte
+│   ├── TestnetAsimov.svelte
+│   ├── Leaderboard.svelte
+│   ├── Profile.svelte
+│   └── ...
+├── lib/                # Core utilities
+│   ├── api.js         # API client
+│   ├── auth.js        # Authentication
+│   ├── userStore.js   # User state
+│   ├── toastStore.js  # Notifications
+│   └── wallet/        # Web3 integration
+├── App.svelte          # Main app with routing
+├── main.js             # Entry point
+└── styles.css          # Global styles
+```
+
+## Svelte 5 Runes Mode
+
+<Warning>
+  **Critical:** This project uses Svelte 5 with runes mode enabled. Traditional Svelte syntax will cause errors.
+</Warning>
+
+### Component Props
+
+**Never use `export let`** - Always use `$props()`:
+
+<CodeGroup>
+```javascript ❌ Wrong (will error)
+export let params = {};
+export let userData;
+```
+
+```javascript ✅ Correct
+let { params = {} } = $props();
+let { userData } = $props();
+```
+</CodeGroup>
+
+### Reactive State
+
+Use `$state()` for reactive variables:
+
+```javascript
+// Reactive state
+let count = $state(0);
+let user = $state(null);
+let items = $state([]);
+
+// Derived state
+let doubled = $derived(count * 2);
+let hasUser = $derived(user !== null);
+
+// Effects
+$effect(() => {
+  console.log('Count changed:', count);
+});
+```
+
+### Event Handling
+
+Use `onclick` instead of `on:click`:
+
+```javascript
+// ✅ Correct Svelte 5 syntax
+<button onclick={() => handleClick()}>Click me</button>
+
+// ❌ Old syntax (don't use)
+<button on:click={handleClick}>Click me</button>
+```
+
+## Routing
+
+Routes are defined in `src/App.svelte`:
+
+```javascript
+const routes = {
+  '/': Overview,
+  '/asimov': TestnetAsimov,
+  '/leaderboard': Leaderboard,
+  '/validators': Validators,
+  '/participant/:address': Profile,
+  '/submit-contribution': SubmitContribution,
+  '/profile': EditProfile,
+  '*': NotFound
+};
+```
+
+### Navigation
+
+```javascript
+import { push, location } from 'svelte-spa-router';
+
+// Navigate programmatically
+push('/leaderboard');
+
+// Get current location
+$location // reactive store with current path
+```
+
+## API Integration
+
+The API client is in `src/lib/api.js`:
+
+```javascript
+import { 
+  getCurrentUser, 
+  updateUserProfile,
+  getLeaderboard,
+  submitContribution 
+} from '../lib/api';
+
+// Fetch data
+const user = await getCurrentUser();
+const leaderboard = await getLeaderboard({ type: 'validator' });
+
+// Submit data
+const contribution = await submitContribution({
+  contribution_type: 1,
+  notes: 'My contribution',
+  recaptcha_token: token
+});
+```
+
+### API Configuration
+
+Base URL is set via environment variable:
+
+```javascript
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+```
+
+## Authentication
+
+Sign-In With Ethereum (SIWE) flow:
+
+<Steps>
+  <Step title="Connect wallet">
+    ```javascript
+    import { connectWallet } from '../lib/auth';
+    
+    await connectWallet();
+    ```
+  </Step>
+
+  <Step title="Sign message">
+    User signs a message with MetaMask
+  </Step>
+
+  <Step title="Verify and login">
+    ```javascript
+    import { signInWithEthereum } from '../lib/auth';
+    
+    await signInWithEthereum();
+    ```
+  </Step>
+
+  <Step title="Access protected routes">
+    Session cookie is set, user can access authenticated endpoints
+  </Step>
+</Steps>
+
+### Auth State
+
+```javascript
+import { authState } from '../lib/auth.js';
+
+// Check authentication
+if ($authState.isAuthenticated) {
+  // User is logged in
+}
+
+// Access user data
+console.log($authState.address);
+```
+
+### User Store
+
+Central store for logged-in user data:
+
+```javascript
+import { userStore } from '../lib/userStore';
+
+// Reactive access to user data
+$: userName = $userStore.user?.name;
+
+// Update user data
+userStore.updateUser({ name: 'New Name' });
+
+// Reload from API
+await userStore.loadUser();
+```
+
+## Styling
+
+### Tailwind CSS
+
+Utility-first CSS framework:
+
+```javascript
+<div class="bg-white shadow rounded-lg p-6">
+  <h2 class="text-2xl font-bold mb-4">Title</h2>
+  <p class="text-gray-600">Content</p>
+</div>
+```
+
+### Custom Fonts
+
+- **Headings**: Geist (automatic on h1-h6)
+- **Body**: Switzer (automatic on all text)
+- **Display/Numbers**: F37 Lineca (use `font-display` class)
+
+```javascript
+<h1 class="text-2xl font-bold">Page Title</h1>
+<p class="text-[32px] font-medium font-display">12,345</p>
+```
+
+### Spacing Guidelines
+
+```javascript
+// Padding
+p-2  // 8px - tight
+p-4  // 16px - standard
+p-6  // 24px - spacious
+p-8  // 32px - extra
+
+// Vertical spacing
+space-y-3  // between cards
+space-y-4  // sections
+space-y-6  // major sections
+
+// Gaps
+gap-2  // small
+gap-4  // comfortable
+gap-6  // large
+```
+
+## State Management
+
+Use Svelte stores for global state:
+
+```javascript
+import { writable } from 'svelte/store';
+
+// Create store
+export const myStore = writable(initialValue);
+
+// In component
+import { myStore } from './stores';
+
+// Read
+$myStore
+
+// Update
+myStore.set(newValue);
+myStore.update(val => val + 1);
+```
+
+## Toast Notifications
+
+Global notification system:
+
+```javascript
+import { showSuccess, showError, showWarning } from '../lib/toastStore';
+
+showSuccess('Profile updated!');
+showError('Failed to save changes');
+showWarning('Session will expire soon');
+```
+
+## Common Commands
+
+<CodeGroup>
+```bash Activate environment
+cd frontend
+source ../backend/env/bin/activate
+```
+
+```bash Install dependencies
+npm install
+```
+
+```bash Dev server
+npm run dev
+```
+
+```bash Build for production
+npm run build
+```
+
+```bash Preview production build
+npm run preview
+```
+
+```bash Run tests
+npm test
+```
+
+```bash Watch tests
+npm run test:watch
+```
+
+```bash Type check
+npm run check
+```
+</CodeGroup>
+
+## Testing
+
+### Test Structure
+
+Tests are in `src/tests/`:
+
+```javascript
+import { render, screen } from '@testing-library/svelte';
+import MyComponent from '../components/MyComponent.svelte';
+
+test('renders component', () => {
+  render(MyComponent, { props: { name: 'Test' } });
+  expect(screen.getByText('Test')).toBeInTheDocument();
+});
+```
+
+### Run Tests
+
+```bash
+npm test                  # Run once
+npm run test:watch        # Watch mode
+npm run test:coverage     # With coverage
+```
+
+## Common Issues
+
+### Props Not Working
+
+**Problem:** Component props throw errors
+
+**Solution:** Use `$props()` instead of `export let`
+
+### State Not Reactive
+
+**Problem:** Changes don't update UI
+
+**Solution:** Use `$state()` for reactive variables
+
+### API Calls Fail
+
+**Problem:** CORS or authentication errors
+
+**Solution:** Check `VITE_API_URL` and ensure backend is running
+
+### MetaMask Not Detected
+
+**Problem:** Wallet connection fails
+
+**Solution:** Install MetaMask extension and refresh page
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Architecture" icon="sitemap" href="/development/architecture">
+    System architecture overview
+  </Card>
+  <Card title="Data Model" icon="database" href="/development/data-model">
+    Database structure
+  </Card>
+  <Card title="Authentication" icon="key" href="/development/authentication-flow">
+    SIWE authentication flow
+  </Card>
+  <Card title="Deployment" icon="rocket" href="/development/deployment">
+    Deploy to production
+  </Card>
+</CardGroup>

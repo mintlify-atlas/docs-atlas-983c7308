@@ -1,0 +1,492 @@
+---
+title: 'Submitting Contributions'
+description: 'How to submit contributions for review and track your progress'
+---
+
+## Overview
+
+Submit your work to earn points and climb the leaderboard. All submissions go through a steward review process before being approved.
+
+<Note>
+  You must have a **complete profile** (display name and email) before submitting contributions.
+</Note>
+
+## Submission Process
+
+<Steps>
+  <Step title="Navigate to Submit Contribution">
+    Click "Submit Contribution" in the sidebar navigation, or access it directly at `/submit-contribution`.
+  </Step>
+  
+  <Step title="Select Contribution Type">
+    Choose from available contribution types based on your role:
+    - **Validators**: Node upgrades, uptime, network participation
+    - **Builders**: Contracts deployed, GitHub repos, blog posts, tutorials
+    - **Stewards**: Community support, documentation, translations
+    
+    The selector filters types based on your active roles.
+  </Step>
+  
+  <Step title="Enter Contribution Date">
+    Select the date when you completed the contribution.
+    
+    <Warning>
+      Cannot select future dates. Use the actual date you completed the work.
+    </Warning>
+  </Step>
+  
+  <Step title="Add Description (Optional)">
+    Provide notes or description (up to 1,000 characters):
+    - What did you do?
+    - Any relevant context?
+    - Special considerations for reviewers?
+  </Step>
+  
+  <Step title="Add Evidence">
+    Click "+ Add Evidence" to include supporting information.
+    
+    For each evidence item, provide:
+    - **Description**: Brief explanation of what this evidence shows
+    - **URL**: Link to the evidence (GitHub, Twitter, blog, etc.)
+    
+    <Info>
+      File uploads are disabled. All evidence must be provided as URLs.
+    </Info>
+  </Step>
+  
+  <Step title="Complete reCAPTCHA">
+    Click the reCAPTCHA checkbox to verify you're not a bot.
+    
+    <Note>
+      reCAPTCHA is required for new submissions to prevent spam. Editing existing submissions does not require reCAPTCHA.
+    </Note>
+  </Step>
+  
+  <Step title="Submit for Review">
+    Click "Submit Contribution". Your submission enters the review queue with status **Pending Review**.
+  </Step>
+</Steps>
+
+## Contribution Type Selector
+
+The contribution type selector is organized by category:
+
+### Tab-Based Selection
+
+<Tabs>
+  <Tab title="Validator">
+    Contribution types for validators:
+    - Node Upgrade
+    - Daily Uptime
+    - Network Participation
+    - Bug Reports (Network)
+  </Tab>
+  
+  <Tab title="Builder">  
+    Contribution types for builders:
+    - Contract Deployed
+    - GitHub Repository
+    - Blog Post
+    - Tutorial/Documentation
+    - Developer Tool
+    - Bug Reports (Tooling)
+    - Community Education
+  </Tab>
+  
+  <Tab title="Steward">
+    Contribution types for stewards:
+    - Community Support
+    - Documentation
+    - Translation
+    - Event Organization
+    - Content Moderation
+  </Tab>
+</Tabs>
+
+### Type Details
+
+Each contribution type card shows:
+- **Name**: Type of contribution
+- **Description**: What qualifies
+- **Point Range**: Min-max points (set by stewards during review)
+- **Current Multiplier**: Global points multiplier
+- **Examples**: Sample contributions of this type
+- **Active Missions**: Current campaigns for this type (if any)
+
+<Info>
+  Point values are determined by stewards during review based on impact and quality.
+</Info>
+
+## Evidence Guidelines
+
+### URL Evidence
+
+Accepted URL types:
+
+<CardGroup cols={2}>
+  <Card title="GitHub" icon="github">
+    - Repository links
+    - Pull request URLs  
+    - Issue links
+    - Commit hashes
+  </Card>
+  <Card title="Social Media" icon="twitter">
+    - Twitter/X posts
+    - LinkedIn articles
+    - Medium posts
+    - Dev.to articles
+  </Card>
+  <Card title="Documentation" icon="book">
+    - Blog posts
+    - Tutorial sites
+    - Technical docs
+    - Video tutorials (YouTube, etc.)
+  </Card>
+  <Card title="GenLayer Resources" icon="link">
+    - Explorer transactions
+    - Deployed contract addresses
+    - Testnet interactions
+  </Card>
+</CardGroup>
+
+### URL Format
+
+URLs are automatically normalized:
+
+```
+// You enter:
+example.com/page
+
+// System converts to:
+https://example.com/page
+```
+
+<Warning>
+  Ensure URLs are publicly accessible. Private repositories or login-required content cannot be verified by stewards.
+</Warning>
+
+### Text Evidence
+
+Use the description field for:
+- Context that can't be linked
+- Explanations of complex work
+- References to off-platform activities
+- Supplementary information
+
+## reCAPTCHA Verification
+
+<Info>
+  Google reCAPTCHA v2 protects the submission system from spam and abuse.
+</Info>
+
+### When Required
+
+- **New submissions**: Always required
+- **Editing submissions**: Not required
+- **Resubmitting after rejection**: Required
+
+### Troubleshooting reCAPTCHA
+
+<Accordion title="reCAPTCHA not appearing">
+  **Possible causes**:
+  - Ad blocker interference
+  - JavaScript disabled
+  - Network connectivity issues
+  
+  **Solutions**:
+  - Disable ad blockers for this site
+  - Enable JavaScript
+  - Refresh the page
+</Accordion>
+
+<Accordion title="reCAPTCHA keeps asking to verify">
+  **Cause**: reCAPTCHA cannot determine you're human
+  
+  **Solutions**:
+  - Complete the image challenges
+  - Disable VPN/proxy temporarily
+  - Try a different browser
+  - Clear cookies and try again
+</Accordion>
+
+<Accordion title="Submission fails after completing reCAPTCHA">
+  **Possible causes**:
+  - reCAPTCHA token expired (2 minutes)
+  - Network error during submission
+  
+  **Solution**:
+  - Complete reCAPTCHA again
+  - Resubmit the form
+</Accordion>
+
+## Submission States
+
+### Pending Review
+
+<Info>
+  Initial state. Your submission is in the review queue waiting for a steward.
+</Info>
+
+- Appears in "My Submissions" page
+- Can be edited (click Edit button)
+- Can be deleted (click Delete button)
+- No points awarded yet
+
+### More Information Needed
+
+<Warning>
+  Steward needs additional details or evidence.
+</Warning>
+
+- Check the steward's reply message
+- Edit your submission to add requested information
+- Resubmit for another review
+
+### Accepted
+
+<Icon icon="check-circle" color="green" /> Approved!
+
+- Points awarded and added to your total
+- Contribution appears on your public profile
+- Counts toward leaderboard ranking
+- Can be featured as a highlight (at steward discretion)
+
+### Rejected
+
+<Icon icon="x-circle" color="red" /> Not approved
+
+- No points awarded
+- Check steward's feedback message
+- Learn what didn't meet requirements
+- Can submit a different contribution
+
+## Editing Submissions
+
+<Note>
+  You can only edit submissions that are **Pending Review** or **More Information Needed**.
+</Note>
+
+<Steps>
+  <Step title="Go to My Submissions">
+    Navigate to "My Submissions" in the sidebar or at `/my-submissions`.
+  </Step>
+  
+  <Step title="Find Your Submission">
+    Locate the submission you want to edit. Use filters:
+    - Filter by status (Pending, Accepted, Rejected, etc.)
+    - Search by contribution type
+  </Step>
+  
+  <Step title="Click Edit">
+    Click the "Edit" button on the submission card.
+  </Step>
+  
+  <Step title="Make Changes">
+    You can update:
+    - Contribution type (if in pending status)
+    - Contribution date
+    - Notes/description
+    - Evidence items (add, remove, or modify)
+    
+    <Warning>
+      Editing resets the review state. Your submission goes back to "Pending Review".
+    </Warning>
+  </Step>
+  
+  <Step title="Save Changes">
+    Click "Save Changes". No reCAPTCHA required for edits.
+  </Step>
+</Steps>
+
+## Deleting Submissions
+
+<Warning>
+  Deleting a submission is permanent and cannot be undone.
+</Warning>
+
+You can delete submissions that are:
+- Pending Review
+- Rejected
+- More Information Needed
+
+You **cannot** delete:
+- Accepted submissions (they're part of your permanent record)
+
+<Steps>
+  <Step title="Navigate to My Submissions">
+    Go to `/my-submissions` or click "My Submissions" in the sidebar.
+  </Step>
+  
+  <Step title="Click Delete">
+    Find the submission and click the "Delete" button.
+  </Step>
+  
+  <Step title="Confirm Deletion">
+    A confirmation dialog appears. Click "Yes, Delete" to confirm.
+  </Step>
+</Steps>
+
+## Best Practices
+
+<CardGroup cols={2}>
+  <Card title="Be Specific" icon="bullseye">
+    Provide clear, detailed descriptions of your contribution
+  </Card>
+  <Card title="Include Evidence" icon="link">
+    Always add URLs to prove your work - makes review faster
+  </Card>
+  <Card title="Date Accuracy" icon="calendar">
+    Use the actual date you completed the work
+  </Card>
+  <Card title="Check Requirements" icon="clipboard-check">
+    Review contribution type guidelines before submitting
+  </Card>
+</CardGroup>
+
+### Increase Approval Chances
+
+1. **Read the type description** - Understand what qualifies
+2. **Provide multiple evidence links** - More proof = easier approval
+3. **Add context in notes** - Help stewards understand your work
+4. **Use quality sources** - Public GitHub repos, published blogs, etc.
+5. **Be patient** - Reviews can take 24-48 hours
+
+## Common Submission Mistakes
+
+<Accordion title="No evidence provided">
+  **Problem**: Submission has notes but no URLs
+  
+  **Solution**: Add at least one URL linking to your work
+</Accordion>
+
+<Accordion title="Private repository links">
+  **Problem**: GitHub repo is private, steward cannot view
+  
+  **Solution**: Make repo public OR provide screenshots/documentation
+</Accordion>
+
+<Accordion title="Wrong contribution type">
+  **Problem**: Work doesn't match the selected type
+  
+  **Solution**: Review type descriptions carefully, choose correct category
+</Accordion>
+
+<Accordion title="Duplicate submission">
+  **Problem**: Submitting the same work multiple times
+  
+  **Solution**: Only submit each contribution once. Check My Submissions first.
+</Accordion>
+
+<Accordion title="Future date selected">
+  **Problem**: Date picker shows tomorrow or future date
+  
+  **Solution**: Use the date you actually completed the work (past dates only)
+</Accordion>
+
+## Missions and Campaigns
+
+<Info>
+  Missions are time-limited campaigns for specific contribution types with special focus or bonus points.
+</Info>
+
+### Active Missions
+
+When browsing contribution types:
+- Mission banner appears on relevant types
+- Description explains the mission goal
+- Start/end dates shown
+- May have point bonuses or special recognition
+
+### Submitting for Missions
+
+When submitting:
+1. Contribution type selector highlights active missions
+2. Mission automatically linked to your submission
+3. Stewards prioritize mission-related submissions
+4. May qualify for bonus multipliers or features
+
+## Review Timelines
+
+<Note>
+  Typical review times vary by submission volume and steward availability.
+</Note>
+
+- **Expected**: 24-48 hours
+- **Peak times**: Up to 72 hours
+- **Complex submissions**: May take longer
+- **Mission submissions**: Often prioritized
+
+### What Happens During Review
+
+1. Steward assigned to your submission
+2. They verify evidence and check requirements
+3. Point value determined (within type's range)
+4. Decision made: Accept, Reject, or More Info
+5. You receive notification of the decision
+
+## After Submission
+
+### Check Status
+
+Monitor at `/my-submissions`:
+- Filter by status
+- See steward replies
+- Track review progress
+
+### Respond to Feedback
+
+If "More Information Needed":
+1. Read steward's message carefully
+2. Edit submission to address concerns
+3. Add requested evidence
+4. Resubmit for re-review
+
+### Accepted Contributions
+
+Once accepted:
+- Points immediately added to your total
+- Leaderboard rank updates
+- Appears on your public profile
+- Contribution is permanent (cannot be deleted)
+
+## Troubleshooting
+
+### "Profile incomplete" error
+
+**Solution**: Complete your profile with display name and email before submitting
+
+### "Please select a contribution type"
+
+**Solution**: Click on a contribution type card to select it before submitting
+
+### "Please complete the reCAPTCHA verification"
+
+**Solution**: Scroll down and click the reCAPTCHA checkbox
+
+### "Failed to submit contribution"
+
+**Possible causes**:
+- Network connectivity issue
+- Session expired
+- Server error
+
+**Solution**:
+1. Check your internet connection
+2. Refresh the page
+3. Try submitting again
+4. If persists, contact support
+
+### Evidence not saving
+
+**Solution**: Ensure both description AND URL are filled for each evidence slot before submitting
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Contribution Types" icon="list" href="/guides/contribution-types">
+    Explore all available contribution types and their requirements
+  </Card>
+  <Card title="Evidence Guidelines" icon="clipboard-check" href="/guides/evidence-guidelines">
+    Learn best practices for providing evidence
+  </Card>
+</CardGroup>

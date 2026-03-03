@@ -1,0 +1,320 @@
+---
+title: 'Creating Your Profile'
+description: 'Set up your participant profile with display name, bio, and contact information'
+---
+
+## Overview
+
+After connecting your wallet, you'll need to complete your profile to participate in the GenLayer Testnet Program. Your profile is public and visible to all participants.
+
+## Profile Fields
+
+### Required Information
+
+<Note>
+  **Display Name** and **Email** are required fields. You cannot submit contributions without completing these fields.
+</Note>
+
+- **Display Name** - Your public identifier (shown instead of wallet address)
+- **Email** - Contact email for important updates
+
+### Optional Information
+
+- **Bio** - Up to 500 characters describing yourself
+- **Profile Image** - 400x400px recommended (1:1 aspect ratio)
+- **Banner Image** - 1500x500px recommended (3:1 aspect ratio)
+- **Website** - Your personal or project website
+- **Social Handles**:
+  - Twitter/X username
+  - Discord username  
+  - Telegram username
+  - LinkedIn profile URL
+  - GitHub (OAuth-linked)
+
+## Profile Setup Steps
+
+<Steps>
+  <Step title="Navigate to Edit Profile">
+    After connecting your wallet, click your address in the top-right corner and select "Edit Profile".
+    
+    Alternatively, visit `/profile` directly.
+  </Step>
+  
+  <Step title="Enter Display Name">
+    Provide a display name that will be shown throughout the platform.
+    
+    This name appears on:
+    - Leaderboard rankings
+    - Contribution submissions  
+    - Your public profile page
+    - Comments and interactions
+  </Step>
+  
+  <Step title="Add Email Address">
+    Enter a valid email address for:
+    - Program updates and announcements
+    - Contribution review notifications
+    - Important security alerts
+    
+    <Warning>
+      If you connected via wallet, you'll have an auto-generated email like `0x123456@ethereum.address`. Replace this with your real email.
+    </Warning>
+  </Step>
+  
+  <Step title="Optional: Add Bio and Images">
+    Personalize your profile with:
+    - **Bio**: Tell the community about yourself
+    - **Profile Image**: Upload and crop to 1:1 ratio
+    - **Banner Image**: Upload and crop to 3:1 ratio
+  </Step>
+  
+  <Step title="Optional: Connect Social Accounts">
+    Add your social media handles:
+    - Enter Twitter/Telegram handles without the `@` symbol
+    - Paste your full LinkedIn profile URL
+    - Link GitHub via OAuth for builder programs
+  </Step>
+  
+  <Step title="Save Your Profile">
+    Click "Save Changes" to update your profile. You'll be redirected to your public profile page.
+  </Step>
+</Steps>
+
+## Validator Settings
+
+<Info>
+  If you're a validator, additional fields appear in your profile for node management.
+</Info>
+
+### Node Version
+
+Validators must keep their node version updated:
+
+<Steps>
+  <Step title="Check Target Version">
+    Your profile shows the current target version you should be running.
+    
+    Status indicators:
+    - ✅ **Green**: Your node matches the target version
+    - ⚠️ **Yellow**: Your node needs updating
+  </Step>
+  
+  <Step title="Update Node Version">
+    Enter your current node version in the format `0.3.9`.
+    
+    <Warning>
+      Only update this field AFTER you've actually upgraded your node. Mismatched versions can affect your uptime tracking.
+    </Warning>
+  </Step>
+  
+  <Step title="Save Version">
+    Click "Save" next to the node version field to update it.
+  </Step>
+</Steps>
+
+### Link Validator Wallets
+
+<Accordion title="What are Validator Wallets?">
+  Validator wallets are the on-chain smart contract addresses created when you registered your validator node. Linking them enables automatic uptime tracking and rewards.
+</Accordion>
+
+If you haven't linked your validator wallets:
+
+<Steps>
+  <Step title="Locate Your Operator Address">
+    Find the operator wallet address you used when creating your validator on GenLayer.
+    
+    This is the address that has control over your validator wallet contracts.
+  </Step>
+  
+  <Step title="Enter Operator Address">
+    Paste the operator address (starting with `0x`) into the "Link to Operator Wallet" field.
+  </Step>
+  
+  <Step title="Click Link Wallets">
+    The system will:
+    - Query the GenLayer blockchain
+    - Find all validator wallets controlled by that operator
+    - Associate them with your profile
+    - Enable automatic uptime tracking
+  </Step>
+</Steps>
+
+## Image Upload and Cropping
+
+Profile and banner images use an interactive cropper:
+
+<Steps>
+  <Step title="Click Choose Image">
+    Select "Choose Image" under Profile Image or Banner Image.
+  </Step>
+  
+  <Step title="Select File">
+    Choose an image file from your computer (JPG, PNG, GIF supported).
+  </Step>
+  
+  <Step title="Crop Your Image">
+    An image cropper appears with:
+    - **Profile Image**: 1:1 square ratio
+    - **Banner Image**: 3:1 landscape ratio
+    
+    Drag to reposition, zoom to adjust.
+  </Step>
+  
+  <Step title="Save Crop">
+    Click "Crop & Upload" to:
+    - Process the image
+    - Upload to Cloudinary CDN
+    - Update your profile immediately
+  </Step>
+</Steps>
+
+<Info>
+  Image uploads are immediate - no need to click "Save Changes" after uploading images.
+</Info>
+
+## Participant Roles
+
+Your profile page shows which roles you've joined:
+
+### Active Roles
+
+Full-width cards with colored backgrounds show active participation:
+
+- **🛡️ Steward** (Green) - Review submissions and manage the community
+- **🔨 Builder** (Orange) - Deploy contracts and build on GenLayer  
+- **⚡ Validator** (Blue) - Run validator nodes on Testnet Asimov
+- **👥 Community** (Purple) - Grow the community through referrals
+
+### Available Roles
+
+Inactive roles appear as smaller cards with "Join" buttons:
+
+<CardGroup cols={2}>
+  <Card title="Validator" icon="server" color="#0ea5e9">
+    Join the waitlist to become a validator
+  </Card>
+  <Card title="Builder" icon="code" color="#f97316">  
+    Start the Builder Welcome journey
+  </Card>
+  <Card title="Community" icon="users" color="#a855f7">
+    Earn referral bonuses as a community member
+  </Card>
+  <Card title="Steward" icon="shield" color="#10b981">
+    Earned through exceptional contributions
+  </Card>
+</CardGroup>
+
+## GitHub Integration
+
+<Note>
+  Linking GitHub is required for certain builder contribution types.
+</Note>
+
+To link your GitHub account:
+
+<Steps>
+  <Step title="Click Link GitHub">
+    Find the GitHub section in Contact Information and click the "Link GitHub Account" button.
+  </Step>
+  
+  <Step title="Authorize OAuth">
+    You'll be redirected to GitHub to authorize the application.
+  </Step>
+  
+  <Step title="Grant Permissions">
+    GenLayer Points requests:
+    - Read access to your public profile
+    - No access to private repositories
+    - No write permissions
+  </Step>
+  
+  <Step title="Redirected Back">
+    After authorization, you're redirected back to your profile with GitHub linked.
+  </Step>
+</Steps>
+
+Once linked, your GitHub username appears in your profile with a verification badge.
+
+## Profile Visibility
+
+### Public Information
+
+Your public profile at `/participant/[your-address]` shows:
+
+- Display name and bio
+- Profile and banner images
+- Website and social links
+- Active roles (Validator, Builder, Steward, Community)
+- Total points and rank
+- Recent contributions
+- Validator status (if applicable)
+
+### Private Information
+
+Only YOU can see:
+
+- Your email address
+- Edit profile controls
+- Submission review history
+- Private notes from stewards
+
+## Profile Updates
+
+<Info>
+  Profile changes are immediate. The "Save Changes" button only appears when you've modified a field.
+</Info>
+
+### Real-time Updates
+
+- **Images**: Uploaded immediately on crop
+- **GitHub**: Linked immediately on OAuth success  
+- **Other fields**: Saved on "Save Changes" click
+
+### Update Notifications
+
+After saving:
+- Success message appears at top of page
+- User store updates across all open tabs
+- Navigation bar reflects new display name immediately
+
+## Validation Rules
+
+<Warning>
+  The following validation rules apply to profile fields:
+</Warning>
+
+- **Display Name**: Required, cannot be empty
+- **Email**: Required, must be valid email format
+- **Bio**: Maximum 500 characters
+- **Twitter/Telegram**: Enter username without `@` symbol
+- **Node Version**: Semantic version format (e.g., `0.3.9`)
+- **Website**: Automatically prepends `https://` if missing
+
+## Profile Completion Benefits
+
+<CardGroup cols={2}>
+  <Card title="Leaderboard Visibility" icon="trophy">
+    Your display name appears on rankings instead of your wallet address
+  </Card>
+  <Card title="Contribution Eligibility" icon="check-circle">
+    Required to submit and receive contribution reviews
+  </Card>
+  <Card title="Community Recognition" icon="star">
+    Complete profiles get featured on dashboards and highlights
+  </Card>
+  <Card title="Builder Programs" icon="rocket">
+    GitHub integration unlocks advanced builder opportunities
+  </Card>
+</CardGroup>
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Submit Contributions" icon="plus" href="/guides/submitting-contributions">
+    Start tracking your work on GenLayer
+  </Card>
+  <Card title="Choose Your Path" icon="map" href="/guides/contribution-types">
+    Explore available contribution types for your role
+  </Card>
+</CardGroup>

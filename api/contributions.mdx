@@ -1,0 +1,662 @@
+---
+title: 'Contributions API'
+description: 'Submit, manage, and track contributions with validation rules'
+---
+
+## List Contributions
+
+Get a list of all contributions with filtering and pagination.
+
+```bash cURL
+curl "https://tally.genlayer.com/api/v1/contributions/?user_address=0x1234...&category=builder&ordering=-contribution_date&limit=20"
+```
+
+### Query Parameters
+
+<ParamField query="user_address" type="string">
+  Filter by user's Ethereum address
+</ParamField>
+
+<ParamField query="category" type="string">
+  Filter by category: `builder`, `validator`, or `steward`
+</ParamField>
+
+<ParamField query="contribution_type" type="integer">
+  Filter by contribution type ID
+</ParamField>
+
+<ParamField query="mission" type="integer">
+  Filter by mission ID
+</ParamField>
+
+<ParamField query="ordering" type="string" default="-contribution_date">
+  Order by field: `contribution_date`, `-contribution_date`, `points`, `-points`, `frozen_global_points`, `-frozen_global_points`
+</ParamField>
+
+<ParamField query="limit" type="integer" default="10">
+  Number of results to return (max 100)
+</ParamField>
+
+<ParamField query="group_consecutive" type="boolean" default="false">
+  Group consecutive contributions of the same type (for feed views)
+</ParamField>
+
+### Response
+
+<Expandable title="Contribution Object Schema">
+<ResponseField name="id" type="integer">
+  Contribution ID
+</ResponseField>
+
+<ResponseField name="user" type="integer">
+  User ID
+</ResponseField>
+
+<ResponseField name="user_details" type="object">
+  User information (name, address, profile image)
+</ResponseField>
+
+<ResponseField name="contribution_type" type="integer">
+  Contribution type ID
+</ResponseField>
+
+<ResponseField name="contribution_type_name" type="string">
+  Contribution type name
+</ResponseField>
+
+<ResponseField name="contribution_type_details" type="object">
+  Full contribution type information
+</ResponseField>
+
+<ResponseField name="points" type="integer">
+  Base points awarded
+</ResponseField>
+
+<ResponseField name="frozen_global_points" type="integer">
+  Global points (points × multiplier at creation)
+</ResponseField>
+
+<ResponseField name="multiplier_at_creation" type="decimal">
+  Multiplier value when contribution was created
+</ResponseField>
+
+<ResponseField name="contribution_date" type="string">
+  Date when contribution was made
+</ResponseField>
+
+<ResponseField name="notes" type="string">
+  Additional notes or context
+</ResponseField>
+
+<ResponseField name="evidence_items" type="array">
+  Array of evidence objects (URLs, descriptions)
+</ResponseField>
+
+<ResponseField name="highlight" type="object">
+  Highlight information if contribution is featured
+</ResponseField>
+
+<ResponseField name="mission" type="object">
+  Mission information if contribution is part of a mission
+</ResponseField>
+
+<ResponseField name="created_at" type="string">
+  Timestamp when contribution was recorded
+</ResponseField>
+
+<ResponseField name="updated_at" type="string">
+  Last update timestamp
+</ResponseField>
+</Expandable>
+
+```json
+{
+  "count": 150,
+  "next": "https://tally.genlayer.com/api/v1/contributions/?page=2",
+  "previous": null,
+  "results": [
+    {
+      "id": 1,
+      "user": 42,
+      "user_details": {
+        "id": 42,
+        "name": "Alice Builder",
+        "address": "0x1234...",
+        "profile_image_url": "https://..."
+      },
+      "contribution_type": 5,
+      "contribution_type_name": "Smart Contract Deploy",
+      "contribution_type_details": {
+        "id": 5,
+        "name": "Smart Contract Deploy",
+        "slug": "smart-contract-deploy",
+        "description": "Deploy an intelligent contract",
+        "category": "builder",
+        "min_points": 50,
+        "max_points": 200,
+        "current_multiplier": 1.5
+      },
+      "points": 100,
+      "frozen_global_points": 150,
+      "multiplier_at_creation": "1.50",
+      "contribution_date": "2024-01-20T10:00:00Z",
+      "notes": "First smart contract deployment",
+      "evidence_items": [
+        {
+          "id": 1,
+          "description": "Contract address on testnet",
+          "url": "https://explorer.genlayer.com/tx/0xabc...",
+          "created_at": "2024-01-20T10:05:00Z"
+        }
+      ],
+      "highlight": null,
+      "mission": null,
+      "created_at": "2024-01-20T10:00:00Z",
+      "updated_at": "2024-01-20T10:00:00Z"
+    }
+  ]
+}
+```
+
+## Get Single Contribution
+
+Retrieve details for a specific contribution.
+
+```bash cURL
+curl https://tally.genlayer.com/api/v1/contributions/1/
+```
+
+### Response
+
+Returns a single contribution object with the same schema as list endpoint.
+
+## Submit New Contribution
+
+Users can submit contributions for review by stewards.
+
+<Warning>
+  **Authentication Required** - You must be authenticated to submit contributions.
+</Warning>
+
+<CodeGroup>
+```bash cURL
+curl -X POST https://tally.genlayer.com/api/v1/submissions/ \
+  -H "Content-Type: application/json" \
+  --cookie "sessionid=your_session" \
+  -d '{
+    "contribution_type": 5,
+    "contribution_date": "2024-01-20T10:00:00Z",
+    "notes": "Deployed my first smart contract",
+    "recaptcha": "03AGdBq...",
+    "mission": 3
+  }'
+```
+
+```javascript JavaScript
+const response = await fetch('https://tally.genlayer.com/api/v1/submissions/', {
+  method: 'POST',
+  credentials: 'include',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    contribution_type: 5,
+    contribution_date: '2024-01-20T10:00:00Z',
+    notes: 'Deployed my first smart contract',
+    recaptcha: recaptchaToken,
+    mission: 3
+  })
+});
+```
+</CodeGroup>
+
+### Request Body
+
+<ParamField body="contribution_type" type="integer" required>
+  Contribution type ID (must be `is_submittable: true`)
+</ParamField>
+
+<ParamField body="contribution_date" type="string" required>
+  ISO 8601 date when contribution was made
+</ParamField>
+
+<ParamField body="notes" type="string">
+  Description or additional context
+</ParamField>
+
+<ParamField body="recaptcha" type="string" required>
+  Google reCAPTCHA v2 token (required for new submissions only)
+</ParamField>
+
+<ParamField body="mission" type="integer">
+  Mission ID if contribution is for a specific mission
+</ParamField>
+
+### Validation Rules
+
+<AccordionGroup>
+  <Accordion title="Category Restrictions">
+    **Builder contributions** require completing the Builder Welcome journey first.
+    
+    **Validator contributions** require being on the validator waitlist or being a validator.
+  </Accordion>
+
+  <Accordion title="Mission Validation">
+    If `mission` is provided:
+    - Mission must be active (within start/end dates)
+    - `contribution_type` is automatically set to mission's type
+    - Cannot override contribution type
+  </Accordion>
+
+  <Accordion title="reCAPTCHA">
+    - Required only for **new** submissions
+    - Not required when editing existing submissions
+    - Use test keys in development (see .env.example)
+  </Accordion>
+</AccordionGroup>
+
+### Response
+
+<ResponseField name="id" type="integer">
+  Submission ID
+</ResponseField>
+
+<ResponseField name="state" type="string">
+  Submission state: `pending`, `accepted`, `rejected`, or `more_info_needed`
+</ResponseField>
+
+<ResponseField name="state_display" type="string">
+  Human-readable state
+</ResponseField>
+
+<ResponseField name="can_edit" type="boolean">
+  Whether submission can be edited (true if pending or more_info_needed)
+</ResponseField>
+
+```json
+{
+  "id": 100,
+  "user": 42,
+  "user_details": { /* user object */ },
+  "contribution_type": 5,
+  "contribution_type_details": { /* type object */ },
+  "contribution_date": "2024-01-20T10:00:00Z",
+  "notes": "Deployed my first smart contract",
+  "state": "pending",
+  "state_display": "Pending Review",
+  "staff_reply": "",
+  "reviewed_by": null,
+  "reviewed_at": null,
+  "evidence_items": [],
+  "can_edit": true,
+  "proposed_points": null,
+  "converted_contribution": null,
+  "contribution": null,
+  "mission": {
+    "id": 3,
+    "name": "Deploy Your First Contract"
+  },
+  "created_at": "2024-01-20T10:00:00Z",
+  "updated_at": "2024-01-20T10:00:00Z",
+  "last_edited_at": null
+}
+```
+
+### Errors
+
+```json
+{
+  "error": "You must complete the Builder Welcome journey before submitting builder contributions."
+}
+```
+
+```json
+{
+  "error": "This mission has ended."
+}
+```
+
+```json
+{
+  "recaptcha": [
+    "reCAPTCHA verification is required for new submissions."
+  ]
+}
+```
+
+## Get My Submissions
+
+Get all submissions for the authenticated user.
+
+```bash cURL
+curl "https://tally.genlayer.com/api/v1/submissions/my/?state=pending" \
+  --cookie "sessionid=your_session"
+```
+
+### Query Parameters
+
+<ParamField query="state" type="string">
+  Filter by state: `pending`, `accepted`, `rejected`, `more_info_needed`
+</ParamField>
+
+### Response
+
+Returns paginated list of submission objects.
+
+## Update Submission
+
+Update a pending or more_info_needed submission.
+
+<Note>
+  Submissions can only be edited when `can_edit: true` (state is `pending` or `more_info_needed`).
+</Note>
+
+```bash cURL
+curl -X PATCH https://tally.genlayer.com/api/v1/submissions/100/ \
+  -H "Content-Type: application/json" \
+  --cookie "sessionid=your_session" \
+  -d '{
+    "notes": "Updated description with more details"
+  }'
+```
+
+### Request Body
+
+Same fields as submission creation, but all are optional. Include only fields you want to update.
+
+<Note>
+  reCAPTCHA is **not required** for updates, only for new submissions.
+</Note>
+
+### Response
+
+Returns the updated submission object with `state` reset to `pending` and `last_edited_at` updated.
+
+## Cancel Submission
+
+Cancel a pending or more_info_needed submission.
+
+```bash cURL
+curl -X DELETE https://tally.genlayer.com/api/v1/submissions/100/ \
+  --cookie "sessionid=your_session"
+```
+
+### Response
+
+```json
+{
+  "message": "Submission cancelled successfully"
+}
+```
+
+<Note>
+  This is a soft delete. The submission is marked as `rejected` with "Cancelled by user" note.
+</Note>
+
+## Add Evidence to Submission
+
+Add evidence items (URLs, descriptions) to a submission.
+
+<Warning>
+  File uploads are **not supported**. Evidence must be URLs or text descriptions only.
+</Warning>
+
+```bash cURL
+curl -X POST https://tally.genlayer.com/api/v1/submissions/100/add-evidence/ \
+  -H "Content-Type: application/json" \
+  --cookie "sessionid=your_session" \
+  -d '{
+    "url": "https://explorer.genlayer.com/tx/0xabc...",
+    "description": "Transaction hash for deployment"
+  }'
+```
+
+### Request Body
+
+<ParamField body="url" type="string">
+  Evidence URL (optional)
+</ParamField>
+
+<ParamField body="description" type="string">
+  Evidence description (optional)
+</ParamField>
+
+<Note>
+  At least one of `url` or `description` must be provided.
+</Note>
+
+### Response
+
+```json
+{
+  "id": 1,
+  "description": "Transaction hash for deployment",
+  "url": "https://explorer.genlayer.com/tx/0xabc...",
+  "created_at": "2024-01-20T10:05:00Z"
+}
+```
+
+## Get Contribution Highlights
+
+Get featured contribution highlights across all types.
+
+```bash cURL
+curl "https://tally.genlayer.com/api/v1/contributions/highlights/?limit=10&category=builder"
+```
+
+### Query Parameters
+
+<ParamField query="limit" type="integer" default="10">
+  Number of highlights to return
+</ParamField>
+
+<ParamField query="category" type="string">
+  Filter by category: `builder`, `validator`, `steward`, or `global`
+</ParamField>
+
+<ParamField query="waitlist_only" type="boolean" default="false">
+  Show only highlights from validator waitlist users
+</ParamField>
+
+### Response
+
+```json
+[
+  {
+    "id": 1,
+    "title": "First Smart Contract Deploy",
+    "description": "Alice deployed her first intelligent contract on GenLayer testnet",
+    "contribution": 1,
+    "user_name": "Alice Builder",
+    "user_address": "0x1234...",
+    "user_profile_image_url": "https://...",
+    "user_validator": false,
+    "user_builder": true,
+    "contribution_type_name": "Smart Contract Deploy",
+    "contribution_type_slug": "smart-contract-deploy",
+    "contribution_type_category": "builder",
+    "contribution_points": 150,
+    "contribution_date": "2024-01-20T10:00:00Z",
+    "mission_name": null,
+    "mission_id": null,
+    "created_at": "2024-01-20T10:30:00Z"
+  }
+]
+```
+
+## List Contribution Types
+
+Get all available contribution types.
+
+```bash cURL
+curl "https://tally.genlayer.com/api/v1/contribution-types/?category=builder&is_submittable=true"
+```
+
+### Query Parameters
+
+<ParamField query="category" type="string">
+  Filter by category: `builder`, `validator`, or `steward`
+</ParamField>
+
+<ParamField query="is_submittable" type="boolean">
+  Filter by whether users can submit this type
+</ParamField>
+
+### Response
+
+<Expandable title="Contribution Type Schema">
+<ResponseField name="id" type="integer">
+  Contribution type ID
+</ResponseField>
+
+<ResponseField name="name" type="string">
+  Type name
+</ResponseField>
+
+<ResponseField name="slug" type="string">
+  URL-safe identifier
+</ResponseField>
+
+<ResponseField name="description" type="string">
+  Type description
+</ResponseField>
+
+<ResponseField name="category" type="string">
+  Category slug
+</ResponseField>
+
+<ResponseField name="min_points" type="integer">
+  Minimum points for this type
+</ResponseField>
+
+<ResponseField name="max_points" type="integer">
+  Maximum points for this type
+</ResponseField>
+
+<ResponseField name="current_multiplier" type="decimal">
+  Current global multiplier value
+</ResponseField>
+
+<ResponseField name="is_submittable" type="boolean">
+  Whether users can submit this type
+</ResponseField>
+
+<ResponseField name="examples" type="array">
+  Example entries for this type
+</ResponseField>
+</Expandable>
+
+```json
+[
+  {
+    "id": 5,
+    "name": "Smart Contract Deploy",
+    "slug": "smart-contract-deploy",
+    "description": "Deploy an intelligent contract on GenLayer testnet",
+    "category": "builder",
+    "min_points": 50,
+    "max_points": 200,
+    "current_multiplier": 1.5,
+    "is_submittable": true,
+    "examples": [
+      "First contract deployment",
+      "DeFi protocol contract",
+      "NFT marketplace contract"
+    ],
+    "created_at": "2024-01-01T00:00:00Z",
+    "updated_at": "2024-01-15T10:00:00Z"
+  }
+]
+```
+
+## Get Contribution Type Statistics
+
+Get aggregated statistics for contribution types.
+
+```bash cURL
+curl "https://tally.genlayer.com/api/v1/contribution-types/statistics/?category=builder"
+```
+
+### Response
+
+```json
+[
+  {
+    "id": 5,
+    "name": "Smart Contract Deploy",
+    "description": "Deploy an intelligent contract",
+    "min_points": 50,
+    "max_points": 200,
+    "count": 150,
+    "participants_count": 45,
+    "last_earned": "2024-03-01T15:00:00Z",
+    "total_points_given": 22500,
+    "current_multiplier": 1.5,
+    "is_submittable": true
+  }
+]
+```
+
+## Get Top Contributors by Type
+
+Get the top 10 contributors for a specific contribution type.
+
+```bash cURL
+curl https://tally.genlayer.com/api/v1/contribution-types/5/top_contributors/
+```
+
+### Response
+
+```json
+[
+  {
+    "id": 42,
+    "name": "Alice Builder",
+    "address": "0x1234...",
+    "profile_image_url": "https://...",
+    "total_points": 1500,
+    "contribution_count": 15
+  }
+]
+```
+
+## Get Recent Contributions by Type
+
+Get the last 10 contributions for a specific contribution type.
+
+```bash cURL
+curl https://tally.genlayer.com/api/v1/contribution-types/5/recent_contributions/
+```
+
+### Response
+
+Returns an array of contribution objects (lightweight serializer).
+
+## Get Contribution Type Highlights
+
+Get active highlights for a specific contribution type.
+
+```bash cURL
+curl "https://tally.genlayer.com/api/v1/contribution-types/5/highlights/?limit=5"
+```
+
+### Response
+
+Returns an array of highlight objects.
+
+## Status Codes
+
+| Code | Meaning | Example |
+|------|---------|--------|
+| 200  | Success | Contribution retrieved |
+| 201  | Created | Submission created |
+| 400  | Bad Request | Invalid contribution_type or missing recaptcha |
+| 403  | Forbidden | Category restriction not met |
+| 404  | Not Found | Contribution type doesn't exist |
+
+## Best Practices
+
+1. **Always validate contribution types** before submission
+2. **Check category requirements** (builder/validator status)
+3. **Include evidence** via URLs or descriptions (no file uploads)
+4. **Use missions** to associate contributions with campaigns
+5. **Handle reCAPTCHA** properly (required for new submissions only)
+6. **Monitor submission state** and respond to `more_info_needed`

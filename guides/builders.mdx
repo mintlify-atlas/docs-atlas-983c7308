@@ -1,0 +1,632 @@
+---
+title: 'Builders Guide'
+description: 'Complete guide to building on GenLayer and earning builder contributions'
+---
+
+## Overview
+
+Builders are developers who create applications, tools, and content for the GenLayer ecosystem. This guide covers everything you need to know about the builder role and how to maximize your contributions.
+
+## What is a Builder?
+
+Builders in GenLayer:
+
+<CardGroup cols={2}>
+  <Card title="Deploy Contracts" icon="file-code">
+    Create and deploy intelligent contracts on GenLayer
+  </Card>
+  <Card title="Build Tools" icon="wrench">
+    Develop SDKs, libraries, and developer tools
+  </Card>
+  <Card title="Create Content" icon="pen">
+    Write tutorials, documentation, and educational content
+  </Card>
+  <Card title="Educate Community" icon="graduation-cap">
+    Teach others through videos, workshops, and guides
+  </Card>
+</CardGroup>
+
+## Builder Journey
+
+### Path to Becoming a Builder
+
+<Steps>
+  <Step title="Complete Builder Welcome">
+    Navigate to **Builders > Welcome** or go to `/builders/welcome`.
+    
+    Complete the welcome journey:
+    - Learn about GenLayer intelligent contracts
+    - Understand the builder program
+    - Accept terms and commitments
+    - Activate builder profile
+  </Step>
+  
+  <Step title="Link GitHub Account">
+    GitHub integration is required for many builder contributions:
+    - Go to Edit Profile (`/profile`)
+    - Find GitHub section in Contact Information
+    - Click "Link GitHub Account"
+    - Authorize OAuth integration
+    
+    <Note>
+      GitHub linking is required for repository and code-based contributions.
+    </Note>
+  </Step>
+  
+  <Step title="Start Building">
+    Choose your path:
+    - **Smart Contracts**: Deploy contracts to GenLayer testnet
+    - **Developer Tools**: Create SDKs, CLIs, or integrations
+    - **Content Creation**: Write tutorials and documentation
+    - **Community Education**: Host workshops and create videos
+  </Step>
+  
+  <Step title="Submit Contributions">
+    Track your work through GenLayer Points:
+    - Submit contributions as you complete them
+    - Provide evidence (GitHub repos, articles, demos)
+    - Receive steward reviews
+    - Earn points based on impact
+  </Step>
+  
+  <Step title="Level Up">
+    As you build:
+    - Climb the leaderboard
+    - Earn recognition
+    - Unlock special opportunities
+    - Join working groups
+  </Step>
+</Steps>
+
+## Builder Contribution Types
+
+### Code Contributions
+
+<Tabs>
+  <Tab title="Contract Deployed">
+    Deploy smart contracts to GenLayer testnet.
+    
+    **Requirements**:
+    - Contract deployed to GenLayer
+    - Transaction hash or contract address
+    - Functional contract (not just "Hello World")
+    
+    **Evidence**:
+    - Explorer transaction link
+    - GitHub repository with source code
+    - README explaining functionality
+    
+    **Points**: 25-500 based on complexity
+  </Tab>
+  
+  <Tab title="GitHub Repository">
+    Create public repositories related to GenLayer.
+    
+    **Requirements**:
+    - Public GitHub repository
+    - Substantial code (>100 lines)
+    - Clear README
+    - Related to GenLayer ecosystem
+    
+    **Evidence**:
+    - Repository URL
+    - Documentation
+    - Commit history
+    
+    **Points**: 50-300 based on scope
+  </Tab>
+  
+  <Tab title="Developer Tool">
+    Build tools to help GenLayer developers.
+    
+    **Requirements**:
+    - Functional tool
+    - Public availability
+    - Usage documentation
+    
+    **Examples**:
+    - CLI tools
+    - VS Code extensions
+    - Testing frameworks
+    - IDE integrations
+    
+    **Points**: 100-500 based on utility
+  </Tab>
+</Tabs>
+
+### Content Contributions
+
+<Tabs>
+  <Tab title="Blog Post / Article">
+    Technical writing about GenLayer.
+    
+    **Requirements**:
+    - Published on public platform
+    - Minimum 500 words
+    - Original content
+    - Relevant to GenLayer
+    
+    **Platforms**:
+    - Medium
+    - Dev.to
+    - Personal blog
+    - LinkedIn articles
+    
+    **Points**: 30-150 based on depth
+  </Tab>
+  
+  <Tab title="Tutorial / Documentation">
+    Educational content teaching GenLayer concepts.
+    
+    **Requirements**:
+    - Step-by-step instructions
+    - Code examples (if technical)
+    - Screenshots or diagrams
+    - Publicly accessible
+    
+    **Formats**:
+    - Written guides
+    - Video tutorials
+    - Interactive workshops
+    
+    **Points**: 50-200 based on quality
+  </Tab>
+  
+  <Tab title="Community Education">
+    Teaching others through events and presentations.
+    
+    **Requirements**:
+    - Public event or session
+    - Educational focus
+    - Recorded or documented
+    
+    **Examples**:
+    - Workshops
+    - AMAs
+    - Conference talks
+    - Live coding sessions
+    
+    **Points**: 50-300 based on reach
+  </Tab>
+</Tabs>
+
+### Bug Reports
+
+<Accordion title="Reporting Bugs">
+  Help improve GenLayer by reporting issues.
+  
+  **Requirements**:
+  - Detailed bug description
+  - Reproduction steps
+  - Expected vs actual behavior
+  - Environment details
+  
+  **Evidence**:
+  - GitHub issue link
+  - Screenshots or error logs
+  - Sample code demonstrating bug
+  
+  **Points**: 10-150 based on severity
+</Accordion>
+
+## Getting Started Quickly
+
+### Your First Contribution
+
+<Steps>
+  <Step title="Deploy a Simple Contract">
+    Start with a basic contract to learn the process:
+    ```python
+    # Simple GenLayer contract
+    class HelloGenLayer:
+        def greet(self, name: str) -> str:
+            return f"Hello {name} from GenLayer!"
+    ```
+    
+    Deploy to testnet and earn 25-50 points.
+  </Step>
+  
+  <Step title="Write About Your Experience">
+    Document your deployment:
+    - What you learned
+    - Challenges faced
+    - Solutions found
+    
+    Publish on Medium/Dev.to for 30-75 points.
+  </Step>
+  
+  <Step title="Share Your Code">
+    Push to GitHub:
+    - Contract source code
+    - Deployment scripts
+    - README with instructions
+    
+    Earn 50-100 points for the repository.
+  </Step>
+</Steps>
+
+**Total**: 105-225 points from your first project!
+
+## Builder Best Practices
+
+### Code Quality
+
+<CardGroup cols={2}>
+  <Card title="Write Tests" icon="vial">
+    Include unit tests for your contracts and tools
+  </Card>
+  <Card title="Document Clearly" icon="book-open">
+    Write comprehensive READMEs and inline comments
+  </Card>
+  <Card title="Use Git Properly" icon="git-alt">
+    Meaningful commit messages and clean history
+  </Card>
+  <Card title="Handle Errors" icon="shield-check">
+    Proper error handling and validation
+  </Card>
+</CardGroup>
+
+### Content Quality
+
+<CardGroup cols={2}>
+  <Card title="Be Accurate" icon="check-circle">
+    Verify technical accuracy before publishing
+  </Card>
+  <Card title="Show Examples" icon="code">
+    Include working code examples
+  </Card>
+  <Card title="Explain Clearly" icon="lightbulb">
+    Write for your target audience's skill level
+  </Card>
+  <Card title="Update Regularly" icon="arrows-rotate">
+    Keep tutorials current with latest versions
+  </Card>
+</CardGroup>
+
+## GitHub Integration
+
+### Linking Your Account
+
+<Steps>
+  <Step title="Navigate to Profile">
+    Go to `/profile` or click Edit Profile.
+  </Step>
+  
+  <Step title="Find GitHub Section">
+    Scroll to Contact Information > GitHub.
+  </Step>
+  
+  <Step title="Click Link Account">
+    Click "Link GitHub Account" button.
+  </Step>
+  
+  <Step title="Authorize OAuth">
+    On GitHub, click "Authorize" to grant:
+    - Read access to public profile
+    - Read access to public repositories
+    - No write permissions
+    - No access to private repos
+  </Step>
+  
+  <Step title="Verify Connection">
+    You're redirected back with GitHub linked.
+    Your username appears in your profile.
+  </Step>
+</Steps>
+
+### GitHub Requirements
+
+<Warning>
+  Many builder contribution types require GitHub integration.
+</Warning>
+
+**Required for**:
+- GitHub Repository contributions
+- Developer Tool submissions (if hosted on GitHub)
+- Contract submissions with source code
+
+**Not required for**:
+- Blog posts / articles
+- Tutorials on external platforms
+- Video content
+- Community education
+
+## Working with Smart Contracts
+
+### Contract Development Workflow
+
+<Steps>
+  <Step title="Set Up Environment">
+    Install GenLayer development tools:
+    ```bash
+    pip install genlayer-sdk
+    ```
+  </Step>
+  
+  <Step title="Write Your Contract">
+    Create your intelligent contract:
+    ```python
+    class MyContract:
+        def __init__(self):
+            self.state = {}
+        
+        def my_function(self, param: str) -> str:
+            # Your logic here
+            return result
+    ```
+  </Step>
+  
+  <Step title="Test Locally">
+    Write and run tests:
+    ```python
+    def test_my_function():
+        contract = MyContract()
+        result = contract.my_function("test")
+        assert result == expected
+    ```
+  </Step>
+  
+  <Step title="Deploy to Testnet">
+    Deploy using GenLayer tools:
+    ```bash
+    genlayer deploy contract.py \
+      --network testnet \
+      --account $YOUR_ACCOUNT
+    ```
+  </Step>
+  
+  <Step title="Verify Deployment">
+    Check GenLayer Explorer:
+    - Find deployment transaction
+    - Copy transaction hash
+    - Verify contract is active
+  </Step>
+  
+  <Step title="Submit Contribution">
+    On GenLayer Points:
+    - Select "Contract Deployed"
+    - Provide transaction hash
+    - Link to GitHub repo (if public)
+    - Describe functionality
+  </Step>
+</Steps>
+
+### Contract Complexity Levels
+
+<Tabs>
+  <Tab title="Simple (25-50 pts)">
+    Basic contracts:
+    - Single function
+    - Minimal state
+    - Educational purpose
+    
+    **Example**: Greeting contract, counter
+  </Tab>
+  
+  <Tab title="Moderate (75-150 pts)">
+    Functional contracts:
+    - Multiple functions
+    - State management
+    - Event emissions
+    
+    **Example**: Token contract, voting system
+  </Tab>
+  
+  <Tab title="Complex (200-500 pts)">
+    Advanced contracts:
+    - Multi-contract systems
+    - Complex logic
+    - External integrations
+    
+    **Example**: DeFi protocol, NFT marketplace
+  </Tab>
+</Tabs>
+
+## Creating Developer Tools
+
+### Tool Categories
+
+<CardGroup cols={2}>
+  <Card title="SDKs & Libraries" icon="book-code">
+    Client libraries for different languages
+  </Card>
+  <Card title="CLI Tools" icon="terminal">
+    Command-line utilities for developers
+  </Card>
+  <Card title="IDE Extensions" icon="window">
+    VS Code, IntelliJ plugins
+  </Card>
+  <Card title="Testing Tools" icon="vial-circle-check">
+    Testing frameworks and utilities
+  </Card>
+</CardGroup>
+
+### Tool Development Checklist
+
+- [ ] **Solves real problem**: Addresses actual developer pain point
+- [ ] **Well documented**: Clear README and usage examples
+- [ ] **Easy to install**: Simple installation process
+- [ ] **Works reliably**: Tested and handles errors gracefully
+- [ ] **Open source**: Public repository with license
+- [ ] **Maintained**: Regular updates and bug fixes
+
+## Content Creation Guide
+
+### Writing Technical Articles
+
+<Steps>
+  <Step title="Choose Your Topic">
+    Focus on:
+    - Problems you solved
+    - Features you discovered
+    - Comparisons with other platforms
+    - Best practices you learned
+  </Step>
+  
+  <Step title="Structure Your Article">
+    Use clear structure:
+    - Introduction (problem/goal)
+    - Body (step-by-step or explanation)
+    - Code examples
+    - Conclusion (summary/next steps)
+  </Step>
+  
+  <Step title="Add Code Examples">
+    Include working code:
+    - Syntax highlighted
+    - Fully functional
+    - Well commented
+    - Copy-pasteable
+  </Step>
+  
+  <Step title="Use Visuals">
+    Enhance with:
+    - Screenshots
+    - Diagrams
+    - GIFs for processes
+    - Charts for data
+  </Step>
+  
+  <Step title="Publish and Share">
+    Maximize reach:
+    - Publish on popular platform
+    - Share on social media
+    - Post in GenLayer Discord
+    - Submit as contribution
+  </Step>
+</Steps>
+
+### Creating Video Tutorials
+
+<Accordion title="Video Best Practices">
+  **Technical Setup**:
+  - Clear audio (use good microphone)
+  - High resolution (1080p minimum)
+  - Edited for clarity (remove long pauses)
+  
+  **Content Structure**:
+  - Brief introduction (30 seconds)
+  - Main content (step-by-step)
+  - Conclusion and resources
+  
+  **Presentation Tips**:
+  - Speak clearly and not too fast
+  - Show AND explain (visual + audio)
+  - Use zooms for small details
+  - Add timestamps in description
+</Accordion>
+
+## Startup Opportunities
+
+Builders can explore startup ideas in the **Startup Requests** section:
+
+### What are Startup Requests?
+
+Opportunities identified by GenLayer for community members to pursue:
+- Business ideas
+- Product needs
+- Integration opportunities
+- Research projects
+
+### How to Respond
+
+<Steps>
+  <Step title="Browse Opportunities">
+    Visit **Builders > Startup Requests** to see active opportunities.
+  </Step>
+  
+  <Step title="Review Details">
+    Each request includes:
+    - Problem description
+    - Potential solution
+    - Resources and documentation
+    - Expected outcomes
+  </Step>
+  
+  <Step title="Start Building">
+    If interested:
+    - Build the solution
+    - Document your work
+    - Submit related contributions
+  </Step>
+  
+  <Step title="Engage with Team">
+    Discuss your progress:
+    - Share in Discord
+    - Get feedback
+    - Collaborate with others
+  </Step>
+</Steps>
+
+## Working Groups
+
+<Info>
+  Builders can join Working Groups to collaborate on specific focus areas.
+</Info>
+
+Working groups provide:
+- **Focused Collaboration**: Work with others on shared goals
+- **Expert Guidance**: Learn from experienced builders
+- **Exclusive Opportunities**: Access to special projects
+- **Community Recognition**: Visibility for your contributions
+
+Join via your profile or through Discord channels.
+
+## Common Builder Challenges
+
+<Accordion title="Don't know where to start">
+  **Solution**: Start small
+  1. Deploy a simple contract
+  2. Write about your experience
+  3. Build on what you learned
+</Accordion>
+
+<Accordion title="Ideas feel too simple">
+  **Solution**: Simple is valuable!
+  - Beginner-friendly tutorials help newcomers
+  - Basic tools solve real problems
+  - Your perspective is unique
+</Accordion>
+
+<Accordion title="Worried about code quality">
+  **Solution**: Iterate and improve
+  - Start with MVP
+  - Get feedback from community
+  - Refine based on usage
+  - Update and resubmit
+</Accordion>
+
+<Accordion title="Don't have GitHub account">
+  **Solution**: Quick setup
+  1. Create free GitHub account
+  2. Link in your profile
+  3. Start pushing code
+</Accordion>
+
+## Builder Resources
+
+<CardGroup cols={2}>
+  <Card title="Documentation" icon="book" href="#">
+    Official GenLayer developer docs
+  </Card>
+  <Card title="Discord" icon="discord" href="#">
+    #builders channel for support and collaboration
+  </Card>
+  <Card title="GitHub" icon="github" href="#">
+    GenLayer organization repositories
+  </Card>
+  <Card title="Examples" icon="code" href="#">
+    Sample contracts and projects
+  </Card>
+</CardGroup>
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Submit Your First Contribution" icon="plus" href="/guides/submitting-contributions">
+    Deploy a contract and track your work
+  </Card>
+  <Card title="Contribution Types" icon="list" href="/guides/contribution-types">
+    Explore all available builder contribution types
+  </Card>
+</CardGroup>

@@ -1,0 +1,514 @@
+---
+title: 'Evidence Guidelines'
+description: 'Best practices for providing evidence to support your contributions'
+---
+
+## Overview
+
+Evidence is proof of your work. Strong evidence makes review faster and increases your chances of approval. All evidence must be provided as **URLs** and **text descriptions** - file uploads are not supported.
+
+<Warning>
+  **No File Uploads**: You cannot upload files directly. All evidence must be provided as publicly accessible URLs.
+</Warning>
+
+## Evidence Requirements
+
+### What is Evidence?
+
+Evidence demonstrates that:
+- You completed the work you're claiming
+- The work meets the contribution type requirements
+- The work happened on or around the date you specified
+- The quality and scope warrant the point range
+
+### Types of Evidence
+
+<Tabs>
+  <Tab title="URLs">
+    Links to external resources:
+    - GitHub repositories
+    - GitHub pull requests
+    - GitHub issues  
+    - Social media posts (Twitter, LinkedIn)
+    - Blog articles (Medium, Dev.to, personal)
+    - Video content (YouTube, Loom)
+    - GenLayer Explorer transactions
+    - Documentation pages
+    - Live deployments
+  </Tab>
+  
+  <Tab title="Descriptions">
+    Text explanations providing:
+    - Context about the work
+    - What the URL demonstrates
+    - Special considerations
+    - Impact metrics
+    - Technical details
+  </Tab>
+</Tabs>
+
+## Evidence Format
+
+Each evidence item has two fields:
+
+### Description Field
+
+Brief explanation (recommended: 50-200 characters):
+
+<CodeGroup>
+```text Good Examples
+"GitHub repo with smart contract source code"
+"Tutorial published on Medium"
+"Transaction hash for contract deployment"
+"Twitter thread explaining the feature"
+```
+
+```text Bad Examples
+"Link" (too vague)
+"See URL" (doesn't explain what the URL shows)
+"My work" (not specific)
+```
+</CodeGroup>
+
+### URL Field
+
+Publicly accessible link:
+
+<CodeGroup>
+```text Good Examples
+https://github.com/username/project
+https://medium.com/@author/article-title
+https://twitter.com/user/status/123456789
+https://explorer.genlayer.com/tx/0xabc123...
+```
+
+```text Bad Examples
+localhost:3000/project (not publicly accessible)
+C:\Documents\evidence.pdf (local file path)
+https://private-repo.com (requires login)
+file:///Users/me/screenshot.png (local file)
+```
+</CodeGroup>
+
+<Info>
+  URLs are automatically normalized. If you enter `example.com`, the system converts it to `https://example.com`.
+</Info>
+
+## Evidence by Contribution Type
+
+### Validator Contributions
+
+#### Node Upgrade
+
+**Required Evidence**:
+- Updated node version in profile (automatic)
+
+**Optional Evidence**:
+- Screenshot of node status (upload to Imgur, etc., then link)
+- Command output showing version (paste.ee, GitHub Gist)
+- Validator dashboard showing updated version
+
+**Example**:
+```
+Description: "Node version updated in profile"
+URL: [your profile page URL]
+
+Description: "Terminal output confirming version 0.3.9"
+URL: https://gist.github.com/yourname/abc123
+```
+
+#### Daily Uptime
+
+**Required Evidence**:
+- None (automatic tracking)
+
+<Note>
+  Daily uptime does not require manual submission or evidence.
+</Note>
+
+#### Network Participation
+
+**Required Evidence**:
+- GenLayer Explorer showing your validator
+- Activity metrics
+
+**Example**:
+```
+Description: "Validator address on GenLayer Explorer"
+URL: https://explorer.genlayer.com/validator/0x...
+
+Description: "Participation stats screenshot"
+URL: https://imgur.com/abc123
+```
+
+### Builder Contributions
+
+#### Contract Deployed
+
+**Required Evidence**:
+- Deployment transaction OR contract address
+- GenLayer Explorer link
+
+**Recommended Evidence**:
+- GitHub repository with source code
+- README explaining the contract
+
+**Example**:
+```
+Description: "Deployment transaction on GenLayer testnet"
+URL: https://explorer.genlayer.com/tx/0xabc123...
+
+Description: "Contract source code and tests"
+URL: https://github.com/yourname/contract-project
+
+Description: "Documentation explaining contract functionality"
+URL: https://github.com/yourname/contract-project/blob/main/README.md
+```
+
+#### GitHub Repository
+
+**Required Evidence**:
+- GitHub repository URL
+
+**Recommended Evidence**:
+- Specific files or features to highlight
+- README or documentation
+- Live demo or deployed version
+
+**Example**:
+```
+Description: "Main repository"
+URL: https://github.com/yourname/genlayer-sdk
+
+Description: "Documentation explaining features"
+URL: https://github.com/yourname/genlayer-sdk/wiki
+
+Description: "Example usage in README"
+URL: https://github.com/yourname/genlayer-sdk#usage
+```
+
+#### Blog Post / Article
+
+**Required Evidence**:
+- URL to published article
+
+**Recommended Evidence**:
+- Author profile showing it's you
+- Social media post sharing the article
+
+**Example**:
+```
+Description: "Published tutorial on Medium"
+URL: https://medium.com/@yourname/building-on-genlayer
+
+Description: "Author profile confirming ownership"
+URL: https://medium.com/@yourname
+
+Description: "Tweet sharing the article"
+URL: https://twitter.com/yourhandle/status/123456
+```
+
+#### Tutorial / Documentation
+
+**Required Evidence**:
+- URL to the tutorial
+
+**Recommended Evidence**:
+- Code repository (if applicable)
+- Video recording (if video tutorial)
+- Engagement metrics (views, comments)
+
+**Example**:
+```
+Description: "Video tutorial on YouTube"
+URL: https://www.youtube.com/watch?v=abc123
+
+Description: "Tutorial code repository"
+URL: https://github.com/yourname/tutorial-code
+
+Description: "Written walkthrough"
+URL: https://dev.to/yourname/genlayer-tutorial
+```
+
+### Steward Contributions
+
+#### Community Support
+
+**Required Evidence**:
+- Links to support messages
+- Summary of help provided
+
+**Example**:
+```
+Description: "Discord support thread helping with node setup"
+URL: https://discord.com/channels/123/456/789
+
+Description: "Telegram discussion resolving deployment issue"
+URL: https://t.me/genlayer/12345
+```
+
+#### Documentation
+
+**Required Evidence**:
+- Pull request OR published documentation URL
+
+**Example**:
+```
+Description: "Pull request adding validator setup guide"
+URL: https://github.com/genlayer/docs/pull/42
+
+Description: "Published documentation page"
+URL: https://docs.genlayer.com/validators/setup
+```
+
+## Multiple Evidence Items
+
+<Info>
+  You can add multiple evidence items to a single submission. More evidence = easier approval.
+</Info>
+
+### When to Add Multiple Items
+
+- Complex contributions with multiple components
+- Want to show different aspects (code + demo + article)
+- Provide both source and result (repo + deployed contract)
+- Show process (draft + final version)
+
+### Example: Complex Contribution
+
+```
+Contribution Type: Developer Tool
+Description: Built a GenLayer CLI tool for contract deployment
+
+Evidence 1:
+Description: "Main repository with CLI source code"
+URL: https://github.com/yourname/genlayer-cli
+
+Evidence 2:
+Description: "npm package published"
+URL: https://www.npmjs.com/package/genlayer-cli
+
+Evidence 3:
+Description: "Tutorial on how to use the CLI"
+URL: https://dev.to/yourname/using-genlayer-cli
+
+Evidence 4:
+Description: "Demo video showing CLI features"
+URL: https://www.youtube.com/watch?v=demo123
+```
+
+## Best Practices
+
+### DO: Provide Context
+
+<CodeGroup>
+```text Good
+Description: "Smart contract source code with tests"
+URL: https://github.com/user/project/tree/main/contracts
+
+Description: "Deployment transaction on testnet"
+URL: https://explorer.genlayer.com/tx/0x123...
+```
+
+```text Bad
+Description: "GitHub"
+URL: https://github.com/user/project
+
+Description: "Link"
+URL: https://explorer.genlayer.com/tx/0x123...
+```
+</CodeGroup>
+
+### DO: Use Direct Links
+
+Link directly to the relevant page, not generic landing pages.
+
+<CodeGroup>
+```text Good
+https://github.com/user/project/blob/main/README.md#features
+```
+
+```text Bad  
+https://github.com/user
+```
+</CodeGroup>
+
+### DO: Ensure Public Access
+
+Before submitting, test your URLs:
+- Open in incognito/private browsing
+- Or log out and try accessing
+- Stewards must be able to view without login
+
+### DON'T: Use Temporary Links
+
+Avoid links that expire:
+- Temporary file sharing services
+- Time-limited preview links
+- Session-based URLs
+
+### DON'T: Link to Local Files
+
+<Warning>
+  File paths, localhost, and local network addresses are not accessible to stewards.
+</Warning>
+
+Instead:
+- Upload screenshots to Imgur, Cloudinary, or similar
+- Push code to GitHub
+- Deploy demos to public hosting
+- Share videos on YouTube/Vimeo
+
+## Handling Private Repositories
+
+If your work is in a private GitHub repository:
+
+### Option 1: Make Public (Recommended)
+
+Make the repository public temporarily or permanently.
+
+### Option 2: Alternative Evidence
+
+Provide alternative proof:
+- Detailed code snippets in GitHub Gists
+- Screenshots (uploaded to Imgur)
+- Screen recording walkthrough (YouTube/Loom)
+- Deployed live demo
+
+### Option 3: Steward Access
+
+Add steward as collaborator:
+- Ask in Discord which stewards can review
+- Add them to repo temporarily
+- Remove access after review
+
+## Using External Services
+
+### For Code Snippets
+
+<CardGroup cols={3}>
+  <Card title="GitHub Gist" icon="github" href="https://gist.github.com">
+    Best for code snippets
+  </Card>
+  <Card title="Pastebin" icon="file-code" href="https://pastebin.com">
+    Quick code sharing
+  </Card>
+  <Card title="Carbon" icon="image" href="https://carbon.now.sh">
+    Beautiful code screenshots
+  </Card>
+</CardGroup>
+
+### For Images/Screenshots
+
+<CardGroup cols={3}>
+  <Card title="Imgur" icon="image" href="https://imgur.com">
+    Popular image hosting
+  </Card>
+  <Card title="Cloudinary" icon="cloud" href="https://cloudinary.com">
+    Professional image CDN
+  </Card>
+  <Card title="ImageBB" icon="photo" href="https://imgbb.com">
+    Simple image uploads
+  </Card>
+</CardGroup>
+
+### For Videos
+
+<CardGroup cols={3}>
+  <Card title="YouTube" icon="youtube" href="https://youtube.com">
+    Public videos
+  </Card>
+  <Card title="Loom" icon="video" href="https://loom.com">
+    Screen recordings
+  </Card>
+  <Card title="Vimeo" icon="vimeo" href="https://vimeo.com">
+    High-quality videos
+  </Card>
+</CardGroup>
+
+### For Text/Logs
+
+<CardGroup cols={3}>
+  <Card title="Paste.ee" icon="file-text" href="https://paste.ee">
+    Log files and text
+  </Card>
+  <Card title="Hastebin" icon="terminal" href="https://hastebin.com">
+    Quick text sharing
+  </Card>
+  <Card title="GitHub Gist" icon="github" href="https://gist.github.com">
+    Markdown-formatted notes
+  </Card>
+</CardGroup>
+
+## Common Evidence Mistakes
+
+<Accordion title="Evidence URL not publicly accessible">
+  **Problem**: Steward can't open the link
+  
+  **Example**: Private GitHub repo, Google Drive with restricted access
+  
+  **Solution**: Make content public or use alternative hosting
+</Accordion>
+
+<Accordion title="Vague descriptions">
+  **Problem**: Description doesn't explain what the URL shows
+  
+  **Example**: "Link", "Here", "URL"
+  
+  **Solution**: Write specific descriptions: "GitHub repo with contract code", "Deployment transaction"
+</Accordion>
+
+<Accordion title="Broken or incorrect URLs">
+  **Problem**: URL doesn't work or goes to wrong page
+  
+  **Solution**: Test all URLs before submitting. Copy-paste carefully.
+</Accordion>
+
+<Accordion title="Evidence doesn't match contribution type">
+  **Problem**: Submitting blog post as "Contract Deployed"
+  
+  **Solution**: Choose correct contribution type for your work
+</Accordion>
+
+<Accordion title="Missing required evidence">
+  **Problem**: Submitted contribution with no evidence
+  
+  **Solution**: Always provide at least one URL showing your work
+</Accordion>
+
+## Evidence Checklist
+
+Before submitting, verify:
+
+- [ ] All URLs are publicly accessible
+- [ ] URLs link directly to relevant content
+- [ ] Descriptions explain what each URL shows
+- [ ] Evidence matches the contribution type
+- [ ] At least one evidence item provided
+- [ ] Tested URLs in incognito/private mode
+- [ ] No file paths or localhost URLs
+- [ ] Content clearly shows your work
+
+## If You Can't Provide Evidence
+
+<Warning>
+  Contributions without evidence are very difficult to approve and often get rejected.
+</Warning>
+
+If you genuinely cannot provide URL evidence:
+
+1. **Use the Notes field**: Explain in detail what you did
+2. **Contact stewards**: Ask in Discord if alternative proof is acceptable
+3. **Consider different contribution type**: Your work might fit a different category
+4. **Wait until you can provide evidence**: Some work needs to be public first
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Submit Contribution" icon="plus" href="/guides/submitting-contributions">
+    Ready to submit with your evidence
+  </Card>
+  <Card title="Contribution Types" icon="list" href="/guides/contribution-types">
+    Review specific requirements for each type
+  </Card>
+</CardGroup>

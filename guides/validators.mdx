@@ -1,0 +1,521 @@
+---
+title: 'Validators Guide'
+description: 'Complete guide to becoming a validator and running nodes on GenLayer Testnet Asimov'
+---
+
+## Overview
+
+Validators are the backbone of the GenLayer network, running nodes that secure the blockchain and enable intelligent contract execution. This guide covers everything you need to know about the validator role.
+
+## What is a Validator?
+
+Validators in GenLayer:
+
+<CardGroup cols={2}>
+  <Card title="Run Nodes" icon="server">
+    Operate GenLayer validator nodes that participate in consensus
+  </Card>
+  <Card title="Validate Transactions" icon="check-circle">
+    Process and validate transactions on the network
+  </Card>
+  <Card title="Earn Rewards" icon="coins">
+    Receive points for uptime and network participation
+  </Card>
+  <Card title="Maintain Network" icon="network-wired">
+    Ensure network health and security
+  </Card>
+</CardGroup>
+
+## Validator Journey
+
+### Path to Becoming a Validator
+
+<Steps>
+  <Step title="Join the Waitlist">
+    Navigate to **Validators > Waitlist** or go to `/validators/waitlist/join`.
+    
+    Complete the waitlist form:
+    - Must be authenticated (wallet connected)
+    - Profile must be complete (name and email)
+    - Click "Join Waitlist" to register interest
+  </Step>
+  
+  <Step title="Earn Points">
+    Build your reputation through contributions:
+    - Submit builder contributions
+    - Participate in the community  
+    - Help other members
+    - Climb the leaderboard
+    
+    <Info>
+      Higher-ranking participants are prioritized for validator slots.
+    </Info>
+  </Step>
+  
+  <Step title="Receive Invitation">
+    Top contributors receive invitations to:
+    - Set up validator infrastructure
+    - Deploy validator nodes
+    - Join Testnet Asimov
+  </Step>
+  
+  <Step title="Deploy Your Node">
+    Follow validator setup documentation:
+    - Install node software
+    - Configure validator wallet
+    - Register on-chain
+    - Start validating
+  </Step>
+  
+  <Step title="Link Validator Wallets">
+    Connect your on-chain validator to your profile:
+    - Go to Edit Profile (`/profile`)
+    - Find "Link to Operator Wallet" section  
+    - Enter your operator address
+    - Click "Link Wallets"
+    
+    This enables automatic uptime tracking.
+  </Step>
+  
+  <Step title="Keep Node Updated">
+    When new node versions release:
+    - Upgrade your node software
+    - Update node version in profile
+    - Submit "Node Upgrade" contribution
+    - Earn upgrade points
+  </Step>
+</Steps>
+
+## Validator Requirements
+
+### Technical Requirements
+
+<Tabs>
+  <Tab title="Hardware">
+    Minimum specifications:
+    - **CPU**: 4 cores (8 recommended)
+    - **RAM**: 8GB (16GB recommended)
+    - **Storage**: 100GB SSD
+    - **Network**: Stable broadband (10+ Mbps)
+    - **Uptime**: 24/7 operation recommended
+  </Tab>
+  
+  <Tab title="Software">
+    Required software:
+    - **OS**: Linux (Ubuntu 20.04+ recommended) or macOS
+    - **Docker**: For containerized deployment (optional)
+    - **GenLayer Node**: Latest version
+    - **Wallet**: Operator wallet with GenLayer tokens
+  </Tab>
+  
+  <Tab title="Network">
+    Network requirements:
+    - **Public IP**: Or port forwarding configured
+    - **Open Ports**: As specified in validator docs
+    - **Stable Connection**: Minimal downtime
+    - **Bandwidth**: Sufficient for blockchain sync and operation
+  </Tab>
+</Tabs>
+
+### Operational Requirements
+
+<Warning>
+  Validators must maintain high uptime to earn maximum points and contribute to network health.
+</Warning>
+
+- **Monitor Node**: Regularly check node status
+- **Stay Updated**: Upgrade to new versions promptly
+- **Maintain Uptime**: Minimize downtime
+- **Security**: Secure your operator wallet and private keys
+- **Backup**: Regular backups of node data
+
+## Validator Setup
+
+### Initial Setup
+
+<Accordion title="1. Install Node Software">
+  Follow the official GenLayer validator documentation:
+  - Download the latest node release
+  - Extract and install
+  - Verify installation: `genlayer --version`
+</Accordion>
+
+<Accordion title="2. Create Operator Wallet">
+  Your operator wallet controls your validator:
+  - Generate new wallet OR import existing
+  - Fund with testnet tokens (for gas)
+  - Secure private key (never share!)
+  - This is NOT your GenLayer Points profile wallet
+</Accordion>
+
+<Accordion title="3. Configure Node">
+  Edit node configuration:
+  - Set operator wallet address
+  - Configure network endpoints
+  - Set stake amount
+  - Configure identity (moniker, website, etc.)
+</Accordion>
+
+<Accordion title="4. Register Validator">
+  Create your validator on-chain:
+  ```bash
+  genlayer validator create \
+    --operator <OPERATOR_ADDRESS> \
+    --stake <AMOUNT> \
+    --moniker "Your Validator Name"
+  ```
+  
+  This creates a validator wallet contract on GenLayer.
+</Accordion>
+
+<Accordion title="5. Start Node">
+  Launch your validator node:
+  ```bash
+  genlayer start
+  ```
+  
+  Monitor logs to ensure:
+  - Successful connection to network
+  - Block sync in progress
+  - No errors
+</Accordion>
+
+### Linking to GenLayer Points
+
+<Steps>
+  <Step title="Find Your Operator Address">
+    This is the wallet address you used in step 2 above.
+  </Step>
+  
+  <Step title="Navigate to Edit Profile">
+    Go to `/profile` or click your name > Edit Profile.
+  </Step>
+  
+  <Step title="Scroll to Validator Section">
+    Find the "Link to Operator Wallet" field.
+  </Step>
+  
+  <Step title="Enter Operator Address">
+    Paste your operator wallet address (starts with `0x`).
+  </Step>
+  
+  <Step title="Click Link Wallets">
+    System queries the blockchain:
+    - Finds all validator wallets controlled by this operator
+    - Associates them with your GenLayer Points profile
+    - Enables automatic uptime tracking
+  </Step>
+</Steps>
+
+<Info>
+  Once linked, your daily uptime is tracked automatically. No manual submission needed for uptime points.
+</Info>
+
+## Node Version Management
+
+### Checking Current Version
+
+```bash
+genlayer --version
+```
+
+### Updating Node Version
+
+When a new version is released:
+
+<Steps>
+  <Step title="Check for New Version">
+    Announcements appear in:
+    - Discord validator channel
+    - GenLayer Points dashboard alerts
+    - Your profile (yellow warning if outdated)
+  </Step>
+  
+  <Step title="Download New Version">
+    Follow official upgrade documentation:
+    - Stop current node
+    - Backup data (if required)
+    - Download new release
+    - Replace binaries
+  </Step>
+  
+  <Step title="Upgrade">
+    Follow version-specific upgrade steps:
+    - Database migrations (if any)
+    - Configuration changes (if any)
+    - Test in staging (if available)
+  </Step>
+  
+  <Step title="Restart Node">
+    Start node with new version:
+    ```bash
+    genlayer start
+    ```
+    
+    Verify successful upgrade in logs.
+  </Step>
+  
+  <Step title="Update Profile">
+    Update your node version in GenLayer Points:
+    - Go to Edit Profile
+    - Find Node Version field (in Validator section)
+    - Enter new version (e.g., `0.3.9`)
+    - Click Save
+  </Step>
+  
+  <Step title="Submit Contribution">
+    Earn points for upgrading:
+    - Go to Submit Contribution
+    - Select "Node Upgrade" type
+    - Add evidence (optional)
+    - Submit for review
+  </Step>
+</Steps>
+
+### Version Targeting
+
+GenLayer sets **target versions** for validators:
+
+<Note>
+  Your profile shows if your node matches the target version.
+</Note>
+
+**Status Indicators:**
+- ✅ **Green**: Your node matches target version
+- ⚠️ **Yellow**: Your node needs updating
+
+### Upgrade Points
+
+- Earn **10-50 points** per node upgrade
+- Points awarded after steward verification
+- Prompt upgrades may receive bonus points
+
+## Earning Points as a Validator
+
+### Daily Uptime (Automatic)
+
+<Info>
+  Tracked automatically once validator wallets are linked.
+</Info>
+
+- **Frequency**: Daily
+- **Points**: Fixed daily amount (e.g., 10 points/day)
+- **Requirement**: Node online and participating
+- **No submission needed**: Automatic
+
+### Node Upgrades (Manual)
+
+- **Frequency**: Each new version release
+- **Points**: 10-50 per upgrade
+- **Requirement**: Upgrade node + update profile + submit contribution
+
+### Network Participation (Manual)
+
+- **Frequency**: Monthly summaries
+- **Points**: 20-100 based on activity
+- **Requirement**: Active participation in consensus
+- **Evidence**: Explorer links, stats screenshots
+
+### Bug Reports (Manual)
+
+- **Frequency**: As discovered
+- **Points**: 10-200 based on severity
+- **Requirement**: Detailed bug report
+- **Evidence**: GitHub issue, reproduction steps
+
+## Validator Dashboard
+
+Your validator profile shows:
+
+### Current Status
+
+- **Node Version**: Current vs. target
+- **Linked Wallets**: Count of validator wallets
+- **Uptime**: Current uptime percentage
+- **Total Points**: Cumulative validator points
+
+### Validator Wallets
+
+Each linked wallet displays:
+- **Address**: Validator wallet contract address
+- **Status**: Active, Quarantined, Banned, or Inactive
+- **Operator**: Controlling operator address
+- **Stake**: Self-stake (v_stake) and delegated stake (d_stake)
+- **Moniker**: Validator name (if set)
+
+### Wallet Statuses
+
+<Tabs>
+  <Tab title="Active">
+    ✅ Validator is operational and earning rewards
+  </Tab>
+  
+  <Tab title="Quarantined">
+    ⚠️ Temporarily banned (slashing or misbehavior)
+  </Tab>
+  
+  <Tab title="Banned">
+    ❌ Permanently banned from network
+  </Tab>
+  
+  <Tab title="Inactive">
+    ⏸️ No longer active (offline or deregistered)
+  </Tab>
+</Tabs>
+
+## Monitoring Your Validator
+
+### Node Health Checks
+
+Regularly verify:
+
+```bash
+# Check if node is running
+genlayer status
+
+# View recent logs
+genlayer logs --tail 100
+
+# Check peer connections
+genlayer peers
+
+# View current block height
+genlayer block height
+```
+
+### GenLayer Explorer
+
+Use GenLayer Explorer to:
+- View your validator address
+- Check validation history
+- Monitor stake amounts
+- See recent transactions
+
+### Points Dashboard
+
+On GenLayer Points:
+- Check your validator profile status
+- View uptime tracking
+- Monitor contribution submissions
+- Track leaderboard position
+
+## Common Issues
+
+### Node Not Syncing
+
+**Symptoms**: Block height not increasing
+
+**Solutions**:
+- Check network connectivity
+- Verify peer connections
+- Check firewall/port forwarding
+- Restart node
+- Resync from genesis (last resort)
+
+### Uptime Not Tracked
+
+**Symptoms**: No automatic uptime contributions
+
+**Solutions**:
+- Verify validator wallets are linked in profile
+- Check operator address is correct
+- Ensure node is actually online
+- Wait 24 hours for first uptime entry
+
+### Version Mismatch Warning
+
+**Symptoms**: Yellow warning in profile
+
+**Solutions**:
+- Upgrade node to target version
+- Update node version field in profile
+- Submit node upgrade contribution
+
+### Validator Wallet Not Found
+
+**Symptoms**: "No validator wallets found" when linking
+
+**Solutions**:
+- Verify operator address is correct (case-insensitive)
+- Confirm validator is registered on-chain
+- Check you're using operator address, not validator address
+- Wait for blockchain sync
+
+## Security Best Practices
+
+<CardGroup cols={2}>
+  <Card title="Secure Operator Wallet" icon="lock">
+    - Never share private key
+    - Use hardware wallet if possible
+    - Backup securely
+    - Separate from personal funds
+  </Card>
+  <Card title="Server Security" icon="shield">
+    - Use firewall
+    - Disable unnecessary services
+    - Keep OS updated
+    - Use SSH keys (not passwords)
+  </Card>
+  <Card title="Monitor Activity" icon="eye">
+    - Set up alerting
+    - Check logs daily
+    - Monitor uptime
+    - Watch for anomalies
+  </Card>
+  <Card title="Backup Regularly" icon="database">
+    - Backup node data
+    - Backup configurations
+    - Test restores
+    - Store off-server
+  </Card>
+</CardGroup>
+
+## Validator Incentives
+
+### Testnet Phase
+
+During GenLayer Testnet:
+- Earn points for participation
+- Climb leaderboard
+- Build reputation
+- Test network features
+
+### Mainnet Future
+
+<Info>
+  Testnet participation may influence mainnet opportunities.
+</Info>
+
+Potential benefits:
+- Priority for mainnet validator slots
+- Airdrop allocations
+- Early access to features
+- Recognition in ecosystem
+
+## Validator Resources
+
+<CardGroup cols={2}>
+  <Card title="Documentation" icon="book" href="#">
+    Official validator setup guides
+  </Card>
+  <Card title="Discord" icon="discord" href="#">
+    #validators channel for support
+  </Card>
+  <Card title="Explorer" icon="magnifying-glass" href="#">
+    View on-chain validator data
+  </Card>
+  <Card title="Status Page" icon="chart-line" href="#">
+    Network health and metrics
+  </Card>
+</CardGroup>
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Submit Contributions" icon="plus" href="/guides/submitting-contributions">
+    Start earning points to climb the leaderboard
+  </Card>
+  <Card title="Contribution Types" icon="list" href="/guides/contribution-types">
+    View validator-specific contribution types
+  </Card>
+</CardGroup>

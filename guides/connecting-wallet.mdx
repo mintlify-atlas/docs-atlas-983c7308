@@ -1,0 +1,414 @@
+---
+title: 'Connecting Your Wallet'
+description: 'Complete guide to connecting MetaMask and managing your wallet connection'
+---
+
+## Overview
+
+GenLayer Points uses your Ethereum wallet as your identity. This guide covers everything you need to know about connecting, managing, and troubleshooting your wallet connection.
+
+## Supported Wallets
+
+### Primary Support
+
+<Card title="MetaMask" icon="wallet" href="https://metamask.io/download/">
+  Fully supported and recommended wallet for GenLayer Points
+</Card>
+
+### Alternative Wallets
+
+Any wallet that:
+- Injects `window.ethereum` provider
+- Supports EIP-1193 (Ethereum Provider API)
+- Can sign messages (EIP-191)
+
+Examples: Coinbase Wallet, Brave Wallet, Trust Wallet
+
+## Installation
+
+<Steps>
+  <Step title="Download MetaMask">
+    Visit [metamask.io/download](https://metamask.io/download/) and install the browser extension.
+    
+    Supported browsers:
+    - Chrome
+    - Firefox
+    - Brave
+    - Edge
+  </Step>
+  
+  <Step title="Create or Import Wallet">
+    Follow MetaMask's onboarding to:
+    - Create a new wallet with a seed phrase, OR
+    - Import an existing wallet
+    
+    <Warning>
+      **Never share your seed phrase or private keys with anyone!** GenLayer Points will never ask for them.
+    </Warning>
+  </Step>
+  
+  <Step title="Secure Your Wallet">
+    Important security steps:
+    - Write down your seed phrase on paper
+    - Store it in a secure location
+    - Never screenshot or save digitally
+    - Enable password/biometric lock
+  </Step>
+</Steps>
+
+## First-Time Connection
+
+<Steps>
+  <Step title="Click Connect Wallet">
+    On the GenLayer Points homepage, locate the "Connect Wallet" button in the top-right corner.
+  </Step>
+  
+  <Step title="Wallet Selector Appears">
+    A modal shows available wallet options. Select MetaMask (or your preferred wallet).
+  </Step>
+  
+  <Step title="MetaMask Popup">
+    MetaMask will open a popup window asking you to:
+    1. Select which account(s) to connect
+    2. Review the connection request
+    3. Click "Next" then "Connect"
+  </Step>
+  
+  <Step title="Sign the Message">
+    After connecting, you must sign a message to prove ownership:
+    - This signature is **free** (no gas)
+    - Message contains a unique nonce and timestamp
+    - Never shares your private key
+    
+    Click "Sign" in the MetaMask popup.
+  </Step>
+  
+  <Step title="Connected!">
+    You're now authenticated. Your address appears in the top-right corner.
+  </Step>
+</Steps>
+
+## Connection States
+
+### Not Connected
+
+<img src="/images/wallet-disconnected.png" alt="Disconnected state" />
+
+- Button shows "Connect Wallet"
+- No user profile accessible
+- Limited to public pages only
+
+### Connecting
+
+<img src="/images/wallet-connecting.png" alt="Connecting state" />
+
+- Loading spinner appears
+- Button disabled during connection
+- MetaMask prompts may be open
+
+### Connected
+
+<img src="/images/wallet-connected.png" alt="Connected state" />
+
+- Button shows your display name or shortened address
+- Dropdown arrow indicates menu available
+- Full access to all features
+
+## Managing Your Connection
+
+### Account Dropdown Menu
+
+Click your name/address to access:
+
+<Accordion title="View Public Profile">
+  Navigate to your public-facing participant profile at `/participant/[your-address]`
+</Accordion>
+
+<Accordion title="Edit Profile">
+  Access the profile editor at `/profile` to update:
+  - Display name and bio
+  - Contact information
+  - Social links
+  - Validator node settings
+</Accordion>
+
+<Accordion title="Disconnect">
+  Logs you out by:
+  - Clearing your session on the backend
+  - Removing session cookies
+  - Resetting authentication state
+  - Clearing user data from local storage
+</Accordion>
+
+### Automatic Session Management
+
+<Info>
+  Your session automatically refreshes every 5 minutes to keep you logged in.
+</Info>
+
+- No need to re-sign messages
+- Session persists across browser tabs
+- Survives page refreshes
+- Expires after extended inactivity (~24 hours)
+
+## Account Switching
+
+### In MetaMask
+
+When you switch accounts in MetaMask:
+
+<Steps>
+  <Step title="System Detects Change">
+    GenLayer Points listens for `accountsChanged` events from MetaMask.
+  </Step>
+  
+  <Step title="Current Session Invalidated">
+    Your existing session is immediately cleared.
+  </Step>
+  
+  <Step title="Automatic Reconnection">
+    The app attempts to reconnect with the new account automatically.
+  </Step>
+  
+  <Step title="Sign Again">
+    You'll be prompted to sign a new SIWE message with the new account.
+  </Step>
+  
+  <Step title="New Session Created">
+    A fresh session is established for the new account.
+  </Step>
+</Steps>
+
+<Warning>
+  All contribution history and profile data is tied to your wallet address. Switching accounts switches your entire identity in the system.
+</Warning>
+
+### Multiple Accounts
+
+You can have multiple accounts in MetaMask:
+
+- Each account has separate contribution history
+- Each requires independent authentication
+- Switch accounts freely via MetaMask
+- Consider which account you want to use for the Testnet Program
+
+## Network Switching
+
+### Changing Networks in MetaMask
+
+<Warning>
+  When you change networks in MetaMask, GenLayer Points will automatically reload the page.
+</Warning>
+
+This ensures:
+- Consistent application state
+- No stale blockchain data
+- Proper network configuration
+- Clean reconnection process
+
+### Required Network
+
+<Note>
+  GenLayer Points works on any Ethereum network. Your wallet address is your identity regardless of which network you're connected to.
+</Note>
+
+For blockchain interactions (validator operations):
+- **GenLayer Testnet** (Chain ID: 4221)
+- RPC URL: Available in validator documentation
+
+## Connection Persistence
+
+### Same Device
+
+<Info>
+  Your connection persists across browser sessions on the same device.
+</Info>
+
+- Close and reopen browser - still connected
+- Computer restart - still connected (if MetaMask is unlocked)
+- Page refresh - no re-authentication needed
+
+### Multiple Devices
+
+- Each device maintains independent sessions
+- Can be logged in on multiple devices simultaneously
+- No limit on concurrent sessions
+- Logging out on one device doesn't affect others
+
+### Session Expiration
+
+Sessions expire when:
+- You manually disconnect
+- Extended period of inactivity (~24 hours)
+- MetaMask is locked and you refresh the page
+- Browser cookies are cleared
+
+## Wallet Security
+
+### What GenLayer Points CAN Access
+
+✅ Your public Ethereum address  
+✅ Ability to request message signatures  
+✅ Current account selection
+
+### What GenLayer Points CANNOT Access
+
+❌ Your private keys  
+❌ Your seed phrase  
+❌ Ability to send transactions without your approval  
+❌ Wallet balance (unless you explicitly share)  
+❌ Access to other accounts
+
+### Best Practices
+
+<CardGroup cols={2}>
+  <Card title="Keep MetaMask Updated" icon="arrow-up">
+    Always use the latest version for security patches
+  </Card>
+  <Card title="Verify URLs" icon="link">
+    Only connect to official GenLayer domains
+  </Card>
+  <Card title="Review Signatures" icon="eye">
+    Read message contents before signing
+  </Card>
+  <Card title="Use Hardware Wallet" icon="shield">
+    For high-value accounts, connect a hardware wallet to MetaMask
+  </Card>
+</CardGroup>
+
+## Troubleshooting
+
+### "MetaMask is not installed"
+
+**Solution**: Install MetaMask from [metamask.io/download](https://metamask.io/download/)
+
+### "No wallet detected"
+
+**Possible causes**:
+- MetaMask not installed
+- Browser extension disabled
+- Using unsupported browser (mobile Safari, etc.)
+
+**Solution**:
+1. Verify MetaMask is installed and enabled
+2. Check browser extension settings
+3. Try in Chrome/Firefox if using another browser
+
+### "Connection rejected" or "User rejected"
+
+**Cause**: You clicked "Cancel" or "Reject" in MetaMask
+
+**Solution**: Click "Connect Wallet" again and approve the request
+
+### "Signature verification failed"
+
+**Possible causes**:
+- Wrong account selected
+- Signature cancelled
+- Network connectivity issues
+- Nonce expired (took too long to sign)
+
+**Solution**:
+1. Try connecting again
+2. Check you selected the correct account
+3. Approve the signature promptly (within 5 minutes)
+
+### "Please unlock your wallet"
+
+**Cause**: MetaMask is locked (password required)
+
+**Solution**: 
+1. Click the MetaMask extension icon
+2. Enter your password
+3. Try connecting again
+
+### MetaMask Popup Blocked
+
+**Cause**: Browser blocked the MetaMask popup window
+
+**Solution**:
+1. Look for popup blocker icon in address bar
+2. Allow popups for this site
+3. Try connecting again
+
+### Wrong Account Connected
+
+**Solution**:
+1. Open MetaMask extension
+2. Click the account icon (top-right)
+3. Select the correct account
+4. GenLayer Points will detect the change and prompt re-authentication
+
+### Session Lost After Browser Restart
+
+**Possible causes**:
+- Browser set to clear cookies on exit
+- Incognito/private browsing mode
+- "Clear data on exit" enabled
+
+**Solution**:
+1. Disable cookie clearing in browser settings
+2. Use normal browsing mode (not private/incognito)
+3. Reconnect wallet after browser restart
+
+### Multiple MetaMask Extensions
+
+**Cause**: Multiple wallet extensions installed causing conflicts
+
+**Solution**:
+1. Disable all wallet extensions except one
+2. Refresh the page
+3. Try connecting again
+
+## Mobile Wallet Support
+
+<Warning>
+  Desktop browser with MetaMask extension is recommended. Mobile support is limited.
+</Warning>
+
+### MetaMask Mobile App
+
+To use GenLayer Points on mobile:
+
+<Steps>
+  <Step title="Install MetaMask Mobile">
+    Download from App Store (iOS) or Google Play (Android)
+  </Step>
+  
+  <Step title="Use In-App Browser">
+    Open MetaMask app and use the built-in browser to navigate to GenLayer Points
+  </Step>
+  
+  <Step title="Connect Within App">
+    Connection happens automatically within the MetaMask browser
+  </Step>
+</Steps>
+
+### Limitations
+
+- Some features may not work optimally on mobile
+- Image cropping may be difficult on small screens
+- Recommend using desktop for profile setup and contribution submissions
+
+## Advanced: WalletConnect
+
+<Note>
+  WalletConnect support is not currently implemented but may be added in future updates.
+</Note>
+
+Potential benefits:
+- Mobile wallet support
+- Hardware wallet integration  
+- Multi-wallet support
+- QR code connection
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Complete Your Profile" icon="user" href="/guides/creating-profile">
+    Set up your display name and participant information
+  </Card>
+  <Card title="Authentication Details" icon="lock" href="/guides/authentication">
+    Learn more about the SIWE authentication process
+  </Card>
+</CardGroup>

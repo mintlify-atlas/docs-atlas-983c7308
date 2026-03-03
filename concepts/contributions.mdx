@@ -1,0 +1,375 @@
+---
+title: Contributions
+description: Understanding contribution types, submission, and tracking in GenLayer Points
+---
+
+## What Are Contributions?
+
+Contributions are recorded actions that participants make to support the GenLayer ecosystem. Each contribution:
+
+- Belongs to a specific **category** (Validator, Builder, or Steward)
+- Has a **contribution type** that defines what action was performed
+- Earns **base points** within a defined min/max range
+- Gets multiplied by an **active multiplier** to calculate global points
+- Requires **evidence** (links and descriptions) for verification
+- Goes through **steward review** before points are awarded
+
+## Data Model
+
+Contributions are structured with the following key fields:
+
+### Core Fields
+
+```python
+class Contribution:
+    user                    # Who made the contribution
+    contribution_type       # What type of contribution
+    category               # Validator, Builder, or Steward
+    points                 # Base points awarded (within min/max)
+    frozen_global_points   # Base points × multiplier (frozen)
+    multiplier_at_creation # Multiplier rate when created
+    contribution_date      # When the contribution was made
+    notes                  # Additional context
+    evidence_items         # Links and descriptions
+```
+
+<Info>
+  The `frozen_global_points` field preserves your points even if multipliers change later. Once awarded, your points never decrease.
+</Info>
+
+## Contribution Types
+
+Each contribution type defines:
+
+- **Category**: Which participant category it belongs to
+- **Min/Max Points**: The range of base points that can be awarded
+- **Description**: What qualifies for this contribution type
+- **Examples**: Sample submissions to guide participants
+- **Submittable Flag**: Whether users can submit this type (some are auto-generated)
+
+### Example Contribution Types
+
+<CardGroup cols={3}>
+  <Card title="Node Running" icon="server">
+    **Category**: Validator
+    
+    **Points**: 10-100
+    
+    Maintaining an active validator node on the GenLayer network
+  </Card>
+  <Card title="Blog Post" icon="newspaper">
+    **Category**: Builder
+    
+    **Points**: 50-150
+    
+    Publishing technical content about GenLayer
+  </Card>
+  <Card title="Code Contribution" icon="code">
+    **Category**: Builder
+    
+    **Points**: 100-500
+    
+    Contributing code to GenLayer repositories
+  </Card>
+</CardGroup>
+
+### Special Contribution Types
+
+Some contribution types have special purposes:
+
+#### Welcome Contributions
+
+- **`builder-welcome`**: Awarded when completing the builder onboarding journey
+- **`validator-waitlist`**: Awarded when joining the validator waitlist
+
+These are typically auto-generated and not directly submittable.
+
+#### Graduation Contribution
+
+- **`validator`**: Marks graduation from waitlist to active validator status
+- Creates a snapshot on the graduation leaderboard with frozen waitlist points
+
+## Submission Lifecycle
+
+Contributions go through a multi-state workflow:
+
+<Steps>
+  <Step title="Submission">
+    Participant submits a contribution with:
+    - Contribution type
+    - Evidence (URLs and descriptions)
+    - Contribution date
+    - Notes/context
+  </Step>
+  <Step title="Pending Review">
+    Status: **`pending`**
+    
+    Submission enters the review queue. Stewards with appropriate permissions can review it.
+  </Step>
+  <Step title="Steward Review">
+    A steward with permission for this contribution type reviews the submission and can:
+    
+    - **Accept**: Convert to approved contribution and award points
+    - **Reject**: Decline with explanation
+    - **Request More Info**: Ask for additional evidence
+    - **Propose**: Suggest changes for another steward to approve
+  </Step>
+  <Step title="Final Status">
+    Status: **`accepted`**, **`rejected`**, or **`more_info_needed`**
+    
+    - If accepted: Creates a `Contribution` record and updates leaderboards
+    - If rejected: Submission archived with steward feedback
+    - If more info needed: Participant can edit and resubmit
+  </Step>
+</Steps>
+
+### Submission States
+
+| State | Description | Next Actions |
+|-------|-------------|-------------|
+| `pending` | Awaiting initial review | Steward review |
+| `more_info_needed` | Requires additional evidence | Participant edit |
+| `accepted` | Approved and converted to contribution | None (complete) |
+| `rejected` | Not approved | View reason, submit new |
+
+## Evidence Requirements
+
+All contributions require evidence to verify the work was completed:
+
+### Evidence Types
+
+<Accordion title="URL Evidence (Recommended)">
+  Provide links to external proof:
+  
+  - **GitHub**: Pull requests, commits, repositories
+  - **Social Media**: Twitter threads, LinkedIn posts
+  - **Blog Posts**: Medium, personal blog, technical articles
+  - **Documentation**: Deployed docs, guides, tutorials
+  - **Deployed Apps**: Live applications, smart contracts
+  
+  Example:
+  ```
+  https://github.com/GenLayer/core/pull/123
+  ```
+</Accordion>
+
+<Accordion title="Description Evidence">
+  Provide detailed text descriptions:
+  
+  - Explain what you built/did
+  - Describe the impact or value
+  - Include metrics if applicable
+  - Reference relevant code or deployments
+  
+  Example:
+  ```
+  Implemented a new transaction batching system that improves 
+  throughput by 40%. The PR includes unit tests, integration 
+  tests, and updated documentation.
+  ```
+</Accordion>
+
+<Warning>
+  **File uploads are not supported**. All evidence must be provided as URLs or text descriptions. This ensures evidence remains accessible and verifiable long-term.
+</Warning>
+
+## Point Calculation
+
+When a contribution is accepted, points are calculated using this formula:
+
+```python
+# Get the active multiplier for the contribution date
+multiplier = GlobalLeaderboardMultiplier.get_active_for_type(
+    contribution_type=contribution_type,
+    at_date=contribution_date
+)
+
+# Calculate frozen global points
+frozen_global_points = base_points * multiplier
+```
+
+### Example Calculation
+
+<Steps>
+  <Step title="Base Points">
+    Steward awards **75 points** for a blog post contribution (range: 50-150)
+  </Step>
+  <Step title="Find Active Multiplier">
+    On the contribution date (March 1, 2026), the multiplier is **1.5x**
+  </Step>
+  <Step title="Calculate Global Points">
+    ```
+    75 points × 1.5 = 112.5 → 113 global points
+    ```
+  </Step>
+  <Step title="Freeze Points">
+    These 113 points are "frozen" - they won't change even if the multiplier changes later
+  </Step>
+</Steps>
+
+## Contribution Validation
+
+The system enforces several validation rules:
+
+### User Visibility
+```python
+if not user.visible:
+    raise ValidationError(
+        "Cannot add contributions for invisible users"
+    )
+```
+
+Only visible users can have contributions. This prevents test accounts from appearing on leaderboards.
+
+### Point Range Validation
+```python
+if points < contribution_type.min_points or 
+   points > contribution_type.max_points:
+    raise ValidationError(
+        f"Points must be between {min_points} and {max_points}"
+    )
+```
+
+Base points must fall within the contribution type's defined range.
+
+### Multiplier Requirement
+```python
+multiplier = GlobalLeaderboardMultiplier.get_active_for_type(
+    contribution_type,
+    at_date=contribution_date
+)
+if not multiplier:
+    raise ValidationError(
+        "No active multiplier exists for this date"
+    )
+```
+
+A valid multiplier must exist for the contribution date. This ensures consistent point calculations.
+
+## Viewing Contributions
+
+### Your Contributions
+
+View all your contributions on your profile page:
+
+- **Recent Contributions**: Latest accepted contributions
+- **By Category**: Filter by Validator, Builder, or Steward
+- **By Type**: Group by contribution type
+- **Point Breakdown**: See base points and global points for each
+
+### Public Contributions
+
+All contributions are public and can be viewed:
+
+- On user profile pages (`/participant/:address`)
+- In the contribution type detail pages
+- On the leaderboard with expandable contribution history
+
+<Tip>
+  Transparency is a core value. All contributions, points, and evidence are publicly viewable to ensure fairness.
+</Tip>
+
+## Editing Submissions
+
+Before a submission is accepted, you can edit it:
+
+1. Navigate to **My Submissions**
+2. Click on a pending or "more info needed" submission
+3. Update evidence, description, or contribution date
+4. Save changes (no reCAPTCHA required for edits)
+
+<Note>
+  Once a submission is accepted and converted to a contribution, it cannot be edited. Make sure your evidence is complete before steward approval.
+</Note>
+
+## Missions and Highlights
+
+### Missions
+
+Missions are special campaigns that highlight specific contribution opportunities:
+
+```python
+class Mission:
+    name               # Mission title
+    description        # What participants should do
+    contribution_type  # Associated contribution type
+    start_date        # When it becomes active
+    end_date          # When it expires
+```
+
+Active missions appear on the dashboard and contribution type pages.
+
+### Contribution Highlights
+
+Stewards can feature exceptional contributions:
+
+```python
+class ContributionHighlight:
+    contribution  # The featured contribution
+    title        # Short highlight title
+    description  # Why this contribution is noteworthy
+```
+
+Highlighted contributions appear on the home page and category dashboards.
+
+## API Access
+
+Contributions can be accessed via the REST API:
+
+### Endpoints
+
+```bash
+# List contributions
+GET /api/v1/contributions/
+
+# Get specific contribution
+GET /api/v1/contributions/{id}/
+
+# Create submission (requires auth)
+POST /api/v1/contributions/
+
+# Update submission (requires auth)
+PATCH /api/v1/contributions/{id}/
+
+# Delete submission (requires auth)
+DELETE /api/v1/contributions/{id}/
+```
+
+See the [API Reference](/api/contributions) for full documentation.
+
+## Best Practices
+
+<CardGroup cols={2}>
+  <Card title="Provide Clear Evidence" icon="link">
+    Link directly to the relevant work. Don't just link to your homepage.
+  </Card>
+  <Card title="Write Detailed Descriptions" icon="file-text">
+    Explain the impact and technical details of your contribution.
+  </Card>
+  <Card title="Choose Accurate Dates" icon="calendar">
+    Use the actual completion date, not the submission date.
+  </Card>
+  <Card title="Match Contribution Types" icon="bullseye">
+    Select the type that best fits your work. Ask if unsure.
+  </Card>
+</CardGroup>
+
+## Common Questions
+
+<AccordionGroup>
+  <Accordion title="What if my contribution fits multiple types?">
+    Choose the most specific type that matches your work. If it truly spans multiple types, you can submit separate contributions for each distinct aspect.
+  </Accordion>
+  
+  <Accordion title="Can I submit contributions retroactively?">
+    Yes! Use the accurate completion date when submitting. The system will apply the multiplier that was active on that date.
+  </Accordion>
+  
+  <Accordion title="What happens if my submission is rejected?">
+    You'll receive feedback from the steward explaining why. You can address their concerns and submit a new contribution with improved evidence.
+  </Accordion>
+  
+  <Accordion title="How long does review take?">
+    Review times vary based on steward availability and submission volume. Check "My Submissions" for status updates.
+  </Accordion>
+</AccordionGroup>

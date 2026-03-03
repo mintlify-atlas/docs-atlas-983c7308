@@ -1,0 +1,391 @@
+---
+title: 'Backend Setup'
+description: 'Django backend development environment setup and configuration'
+---
+
+## Overview
+
+The backend is a Django 4.2+ REST API that handles:
+- User authentication with Sign-In With Ethereum (SIWE)
+- Contribution tracking and validation
+- Leaderboard calculations with dynamic multipliers
+- Category-based user profiles (Validators, Builders, Stewards)
+
+## Installation
+
+<Steps>
+  <Step title="Navigate to backend directory">
+    ```bash
+    cd backend
+    ```
+  </Step>
+
+  <Step title="Create virtual environment">
+    ```bash
+    python -m venv env
+    ```
+  </Step>
+
+  <Step title="Activate virtual environment">
+    <CodeGroup>
+      ```bash macOS/Linux
+      source env/bin/activate
+      ```
+
+      ```bash Windows
+      env\Scripts\activate
+      ```
+    </CodeGroup>
+  </Step>
+
+  <Step title="Install dependencies">
+    ```bash
+    pip install -r requirements.txt
+    ```
+  </Step>
+
+  <Step title="Setup Node.js environment">
+    This installs Node.js within the Python virtual environment:
+    ```bash
+    nodeenv -p
+    ```
+  </Step>
+
+  <Step title="Configure environment variables">
+    Create a `.env` file in the `backend/` directory:
+    ```bash
+    cp .env.example .env
+    ```
+    
+    Edit the `.env` file with your configuration. See [Environment Variables](/development/environment-variables) for details.
+  </Step>
+
+  <Step title="Run database migrations">
+    ```bash
+    python manage.py migrate
+    ```
+  </Step>
+
+  <Step title="Create a superuser">
+    ```bash
+    python manage.py createsuperuser
+    ```
+    
+    Enter an email and password when prompted.
+  </Step>
+
+  <Step title="Start development server">
+    ```bash
+    python manage.py runserver
+    ```
+    
+    The API will be available at http://localhost:8000
+  </Step>
+</Steps>
+
+## Dependencies
+
+Key packages from `requirements.txt`:
+
+```txt
+Django>=4.2.0                      # Web framework
+djangorestframework>=3.14.0        # REST API toolkit
+django-cors-headers>=4.1.0         # CORS support
+djangorestframework-simplejwt>=5.2.2  # JWT authentication
+django-filter>=23.2                # API filtering
+psycopg2-binary>=2.9.7            # PostgreSQL adapter
+siwe>=2.2.0                        # Sign-In With Ethereum
+eth-account>=0.11.0                # Ethereum utilities
+web3>=6.13.0                       # Web3 integration
+python-dotenv>=1.0.0              # Environment variables
+whitenoise>=6.5.0                 # Static file serving
+gunicorn>=21.2.0                  # WSGI server
+dj-database-url>=2.1.0            # Database URL parsing
+django-recaptcha>=4.0.0           # reCAPTCHA integration
+genlayer-py>=0.1.0                # GenLayer SDK
+```
+
+## Django Apps Structure
+
+The backend is organized into several Django apps:
+
+### Core Apps
+
+<AccordionGroup>
+  <Accordion title="api - Core API functionality">
+    Location: `backend/api/`
+    
+    Handles authentication endpoints:
+    - `/api/auth/nonce/` - Get nonce for SIWE
+    - `/api/auth/login/` - Verify signed message and login
+    - `/api/auth/verify/` - Check authentication status
+    - `/api/auth/logout/` - End session
+  </Accordion>
+
+  <Accordion title="users - User management">
+    Location: `backend/users/`
+    
+    Custom user model with:
+    - Email-based authentication
+    - Ethereum wallet address linkage
+    - Profile fields (name, bio, social links)
+    - GitHub OAuth integration
+    - Referral system
+    
+    Key model fields:
+    ```python
+    email = EmailField(unique=True)  # Primary identifier
+    address = CharField(max_length=42)  # Ethereum address
+    name = CharField(max_length=255)
+    visible = BooleanField(default=True)
+    referral_code = CharField(max_length=8)
+    referred_by = ForeignKey('self')
+    ```
+  </Accordion>
+
+  <Accordion title="contributions - Contribution tracking">
+    Location: `backend/contributions/`
+    
+    Manages all contribution types and submissions:
+    - **ContributionType**: Categories of contributions (slug-based)
+    - **Contribution**: Actual contribution records with frozen points
+    - **SubmittedContribution**: User submissions pending review
+    - **Evidence**: URLs and descriptions (no file uploads)
+    - **Mission**: Featured time-limited missions
+    - **ContributionHighlight**: Featured contributions
+    
+    Supports reCAPTCHA v2 validation on submissions.
+  </Accordion>
+
+  <Accordion title="leaderboard - Rankings and multipliers">
+    Location: `backend/leaderboard/`
+    
+    Point calculation and ranking system:
+    - **LeaderboardEntry**: User rankings per category
+    - **GlobalLeaderboardMultiplier**: Time-based point multipliers
+    - **ReferralPoints**: 10% of referred users' points
+    
+    Leaderboard types:
+    - `validator` - Active validators
+    - `builder` - Active builders
+    - `validator-waitlist` - Waitlist participants
+    - `validator-waitlist-graduation` - Graduated validators (frozen points)
+  </Accordion>
+
+  <Accordion title="validators - Validator profiles">
+    Location: `backend/validators/`
+    
+    Validator-specific functionality:
+    - Node version tracking
+    - Blockchain integration
+    - Validator contract interaction
+  </Accordion>
+
+  <Accordion title="builders - Builder profiles">
+    Location: `backend/builders/`
+    
+    Builder-specific features:
+    - Project tracking
+    - Builder journey completion
+  </Accordion>
+
+  <Accordion title="stewards - Steward management">
+    Location: `backend/stewards/`
+    
+    Steward role and permissions:
+    - Submission review workflow
+    - Proposal system
+    - CRM notes
+  </Accordion>
+
+  <Accordion title="utils - Shared utilities">
+    Location: `backend/utils/`
+    
+    BaseModel with timestamp fields:
+    ```python
+    class BaseModel(models.Model):
+        created_at = DateTimeField(auto_now_add=True)
+        updated_at = DateTimeField(auto_now=True)
+        
+        class Meta:
+            abstract = True
+    ```
+  </Accordion>
+</AccordionGroup>
+
+## Database Configuration
+
+### SQLite (Development)
+
+Default configuration in `settings.py`:
+
+```python
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': BASE_DIR / 'db.sqlite3',
+    }
+}
+```
+
+### PostgreSQL (Production)
+
+Set `DATABASE_URL` in your `.env` file:
+
+```bash
+DATABASE_URL=postgresql://username:password@localhost:5432/points_db
+```
+
+The app will automatically use PostgreSQL when `DATABASE_URL` is set.
+
+## Common Commands
+
+<CodeGroup>
+```bash Activate environment
+source env/bin/activate
+```
+
+```bash Run server
+python manage.py runserver
+```
+
+```bash Run on custom port
+python manage.py runserver 8001
+```
+
+```bash Create migrations
+python manage.py makemigrations
+```
+
+```bash Apply migrations
+python manage.py migrate
+```
+
+```bash Create superuser
+python manage.py createsuperuser
+```
+
+```bash Django shell
+python manage.py shell
+```
+
+```bash Run tests
+python manage.py test
+```
+
+```bash Run specific app tests
+python manage.py test contributions
+```
+
+```bash Collect static files
+python manage.py collectstatic
+```
+</CodeGroup>
+
+## API Endpoints
+
+All API endpoints are prefixed with `/api/v1/` except authentication:
+
+### Authentication (no v1 prefix)
+- `GET /api/auth/nonce/` - Get nonce for signing
+- `POST /api/auth/login/` - Login with signed message
+- `GET /api/auth/verify/` - Verify authentication
+- `POST /api/auth/logout/` - Logout
+
+### Users
+- `GET /api/v1/users/` - List users
+- `GET /api/v1/users/me/` - Get current user (auth required)
+- `PATCH /api/v1/users/me/` - Update profile (auth required)
+- `GET /api/v1/users/by-address/{address}/` - Get user by address
+
+### Contributions
+- `GET /api/v1/contributions/` - List contributions
+- `POST /api/v1/contributions/` - Submit contribution (auth required, reCAPTCHA)
+- `GET /api/v1/contributions/{id}/` - Get contribution details
+- `PATCH /api/v1/contributions/{id}/` - Edit submission (auth required)
+
+### Contribution Types
+- `GET /api/v1/contribution-types/` - List types
+- `GET /api/v1/contribution-types/{id}/` - Get type details
+- `GET /api/v1/contribution-types/statistics/` - Type statistics
+
+### Leaderboard
+- `GET /api/v1/leaderboard/` - Get rankings
+- `GET /api/v1/leaderboard/stats/` - Global statistics
+- `GET /api/v1/leaderboard/user_stats/by-address/{address}/` - User stats
+
+## Testing
+
+### Run All Tests
+```bash
+python manage.py test
+```
+
+### Run Specific Tests
+```bash
+# Test a specific app
+python manage.py test contributions
+
+# Test a specific file
+python manage.py test contributions.tests.test_models
+
+# Test a specific class
+python manage.py test contributions.tests.test_models.ContributionTestCase
+```
+
+### Test Organization
+
+<Note>
+  Use the `{app}/tests/` folder structure for better organization:
+  - Create `{app}/tests/__init__.py`
+  - Separate files: `test_models.py`, `test_views.py`, `test_serializers.py`
+</Note>
+
+## Admin Panel
+
+Access the Django admin at http://localhost:8000/admin
+
+Features:
+- User management
+- Contribution type configuration
+- Manual contribution creation
+- Multiplier management
+- Submission review
+
+## Performance Optimization
+
+The project uses **context-aware serialization**:
+
+- **Light serializers** for list views (minimal fields)
+- **Full serializers** for detail views (complete data)
+- `select_related()` for ForeignKey/OneToOne
+- `prefetch_related()` for reverse/ManyToMany
+
+Example from `users/serializers.py`:
+```python
+class LightUserSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = User
+        fields = ['id', 'email', 'name', 'address']
+
+class UserSerializer(serializers.ModelSerializer):
+    # Full serializer with all relationships
+    ...
+```
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Frontend Setup" icon="browser" href="/development/frontend">
+    Set up the Svelte 5 frontend
+  </Card>
+  <Card title="Data Model" icon="database" href="/development/data-model">
+    Understand the database structure
+  </Card>
+  <Card title="Authentication Flow" icon="key" href="/development/authentication-flow">
+    Learn the SIWE auth process
+  </Card>
+  <Card title="Environment Variables" icon="gear" href="/development/environment-variables">
+    Configure your environment
+  </Card>
+</CardGroup>

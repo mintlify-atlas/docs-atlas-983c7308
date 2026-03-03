@@ -1,0 +1,599 @@
+---
+title: 'Users API'
+description: 'Manage user accounts, profiles, and referrals'
+---
+
+## Get Current User
+
+Retrieve the authenticated user's complete profile.
+
+<CodeGroup>
+```bash cURL
+curl -X GET https://tally.genlayer.com/api/v1/users/me/ \
+  --cookie "sessionid=your_session"
+```
+
+```javascript JavaScript
+const response = await fetch('https://tally.genlayer.com/api/v1/users/me/', {
+  credentials: 'include'
+});
+const user = await response.json();
+```
+</CodeGroup>
+
+### Response
+
+<Expandable title="Full Response Schema">
+<ResponseField name="id" type="integer">
+  User ID
+</ResponseField>
+
+<ResponseField name="name" type="string">
+  User's display name
+</ResponseField>
+
+<ResponseField name="address" type="string">
+  Ethereum wallet address (lowercase)
+</ResponseField>
+
+<ResponseField name="visible" type="boolean">
+  Whether user is visible in leaderboards
+</ResponseField>
+
+<ResponseField name="email" type="string">
+  Email (only shown if verified)
+</ResponseField>
+
+<ResponseField name="is_email_verified" type="boolean">
+  Whether email is user-provided
+</ResponseField>
+
+<ResponseField name="description" type="string">
+  User bio/description (max 500 chars)
+</ResponseField>
+
+<ResponseField name="profile_image_url" type="string">
+  Cloudinary URL for profile image
+</ResponseField>
+
+<ResponseField name="banner_image_url" type="string">
+  Cloudinary URL for banner image
+</ResponseField>
+
+<ResponseField name="website" type="string">
+  User's website URL
+</ResponseField>
+
+<ResponseField name="twitter_handle" type="string">
+  Twitter/X username (without @)
+</ResponseField>
+
+<ResponseField name="discord_handle" type="string">
+  Discord username
+</ResponseField>
+
+<ResponseField name="telegram_handle" type="string">
+  Telegram username (without @)
+</ResponseField>
+
+<ResponseField name="linkedin_handle" type="string">
+  LinkedIn profile slug
+</ResponseField>
+
+<ResponseField name="github_username" type="string">
+  GitHub username
+</ResponseField>
+
+<ResponseField name="referral_code" type="string">
+  User's unique 8-character referral code
+</ResponseField>
+
+<ResponseField name="referred_by_info" type="object">
+  Information about who referred this user
+</ResponseField>
+
+<ResponseField name="total_referrals" type="integer">
+  Number of users referred
+</ResponseField>
+
+<ResponseField name="referral_details" type="object">
+  Detailed referral information with referred users list
+</ResponseField>
+
+<ResponseField name="validator" type="object">
+  Validator profile if user is a validator
+</ResponseField>
+
+<ResponseField name="builder" type="object">
+  Builder profile if user is a builder
+</ResponseField>
+
+<ResponseField name="steward" type="object">
+  Steward profile if user is a steward
+</ResponseField>
+
+<ResponseField name="has_validator_waitlist" type="boolean">
+  Whether user has validator waitlist badge
+</ResponseField>
+
+<ResponseField name="has_builder_welcome" type="boolean">
+  Whether user has builder welcome badge
+</ResponseField>
+
+<ResponseField name="working_groups" type="array">
+  List of working groups user belongs to
+</ResponseField>
+
+<ResponseField name="created_at" type="string">
+  Account creation timestamp
+</ResponseField>
+
+<ResponseField name="updated_at" type="string">
+  Last update timestamp
+</ResponseField>
+</Expandable>
+
+```json
+{
+  "id": 42,
+  "name": "Alice Builder",
+  "address": "0x1234567890abcdef1234567890abcdef12345678",
+  "visible": true,
+  "email": "alice@example.com",
+  "is_email_verified": true,
+  "description": "Smart contract developer building on GenLayer",
+  "profile_image_url": "https://res.cloudinary.com/.../profile.jpg",
+  "banner_image_url": "https://res.cloudinary.com/.../banner.jpg",
+  "website": "https://alice.dev",
+  "twitter_handle": "alice_dev",
+  "discord_handle": "alice#1234",
+  "telegram_handle": "alicedev",
+  "linkedin_handle": "alice-developer",
+  "github_username": "alicedev",
+  "referral_code": "ABC12345",
+  "referred_by_info": {
+    "id": 10,
+    "name": "Bob",
+    "address": "0xabcdef...",
+    "referral_code": "XYZ67890"
+  },
+  "total_referrals": 5,
+  "referral_details": {
+    "total_referrals": 5,
+    "builder_points": 250,
+    "validator_points": 150,
+    "referrals": [
+      {
+        "id": 100,
+        "name": "User 1",
+        "address": "0x...",
+        "total_points": 500,
+        "is_builder": true
+      }
+    ]
+  },
+  "validator": {
+    "node_version": "v1.0.4",
+    "matches_target": true,
+    "total_points": 1500,
+    "rank": 25
+  },
+  "builder": {
+    "total_points": 800,
+    "rank": 12,
+    "created_at": "2024-01-15T10:30:00Z"
+  },
+  "has_validator_waitlist": true,
+  "has_builder_welcome": true,
+  "working_groups": [],
+  "created_at": "2024-01-15T10:30:00Z",
+  "updated_at": "2024-03-01T15:20:00Z"
+}
+```
+
+## Update Current User
+
+Update the authenticated user's profile information.
+
+<CodeGroup>
+```bash cURL
+curl -X PATCH https://tally.genlayer.com/api/v1/users/me/ \
+  -H "Content-Type: application/json" \
+  --cookie "sessionid=your_session" \
+  -d '{
+    "name": "Alice Builder",
+    "email": "alice@example.com",
+    "description": "Smart contract developer",
+    "website": "https://alice.dev",
+    "twitter_handle": "alice_dev"
+  }'
+```
+
+```javascript JavaScript
+const response = await fetch('https://tally.genlayer.com/api/v1/users/me/', {
+  method: 'PATCH',
+  credentials: 'include',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    name: 'Alice Builder',
+    description: 'Smart contract developer'
+  })
+});
+```
+</CodeGroup>
+
+### Request Body
+
+<ParamField body="name" type="string">
+  Display name
+</ParamField>
+
+<ParamField body="email" type="string">
+  Email address (validated, disposable emails blocked)
+</ParamField>
+
+<ParamField body="description" type="string">
+  Bio/description (max 500 characters)
+</ParamField>
+
+<ParamField body="website" type="string">
+  Website URL (http:// or https://)
+</ParamField>
+
+<ParamField body="twitter_handle" type="string">
+  Twitter/X username (without @, max 15 chars)
+</ParamField>
+
+<ParamField body="discord_handle" type="string">
+  Discord username
+</ParamField>
+
+<ParamField body="telegram_handle" type="string">
+  Telegram username (without @)
+</ParamField>
+
+<ParamField body="linkedin_handle" type="string">
+  LinkedIn profile slug
+</ParamField>
+
+<ParamField body="github_username" type="string">
+  GitHub username
+</ParamField>
+
+<ParamField body="node_version" type="string">
+  Validator node version (for validators)
+</ParamField>
+
+### Response
+
+Returns the updated user object with full profile data.
+
+## Get User by Address
+
+Retrieve a user's public profile by their Ethereum address.
+
+```bash cURL
+curl https://tally.genlayer.com/api/v1/users/by-address/0x1234.../
+```
+
+<ParamField path="address" type="string" required>
+  Ethereum wallet address (case-insensitive)
+</ParamField>
+
+### Response
+
+Returns the same schema as `/users/me/` but only includes public information.
+
+## Upload Profile Image
+
+Upload or update user's profile image.
+
+```bash cURL
+curl -X POST https://tally.genlayer.com/api/v1/users/upload_profile_image/ \
+  --cookie "sessionid=your_session" \
+  -F "image=@profile.jpg"
+```
+
+### Request
+
+<ParamField body="image" type="file" required>
+  Image file (JPEG, PNG, WebP)
+  - Max size: 10MB
+  - Recommended: 400x400px
+</ParamField>
+
+### Response
+
+```json
+{
+  "message": "Profile image uploaded successfully",
+  "profile_image_url": "https://res.cloudinary.com/.../profile.jpg",
+  "user": { /* full user object */ }
+}
+```
+
+### Errors
+
+<ResponseField name="error" type="string">
+  Error message
+</ResponseField>
+
+```json
+{
+  "error": "File size must be less than 10MB"
+}
+```
+
+## Upload Banner Image
+
+Upload or update user's banner image.
+
+```bash cURL
+curl -X POST https://tally.genlayer.com/api/v1/users/upload_banner_image/ \
+  --cookie "sessionid=your_session" \
+  -F "image=@banner.jpg"
+```
+
+### Request
+
+<ParamField body="image" type="file" required>
+  Image file (JPEG, PNG, WebP)
+  - Max size: 10MB
+  - Recommended: 1500x500px
+</ParamField>
+
+### Response
+
+```json
+{
+  "message": "Banner image uploaded successfully",
+  "banner_image_url": "https://res.cloudinary.com/.../banner.jpg",
+  "user": { /* full user object */ }
+}
+```
+
+## Get User Highlights
+
+Get highlighted contributions for a specific user.
+
+```bash cURL
+curl "https://tally.genlayer.com/api/v1/users/by-address/0x1234.../highlights/?limit=5&category=builder"
+```
+
+### Query Parameters
+
+<ParamField query="limit" type="integer" default="5">
+  Number of highlights to return
+</ParamField>
+
+<ParamField query="category" type="string">
+  Filter by category: `builder`, `validator`, `steward`, or `global`
+</ParamField>
+
+### Response
+
+```json
+[
+  {
+    "id": 1,
+    "title": "First Smart Contract",
+    "description": "Deployed first intelligent contract",
+    "contribution_type_name": "Smart Contract Deploy",
+    "contribution_points": 100,
+    "contribution_date": "2024-01-20T10:00:00Z"
+  }
+]
+```
+
+## Start Builder Journey
+
+Award the builder welcome contribution to start the builder journey.
+
+```bash cURL
+curl -X POST https://tally.genlayer.com/api/v1/users/start_builder_journey/ \
+  --cookie "sessionid=your_session"
+```
+
+### Response
+
+```json
+{
+  "message": "Builder journey started successfully!",
+  "user": { /* updated user object */ }
+}
+```
+
+## Complete Builder Journey
+
+Complete the builder journey and become a builder.
+
+**Requirements:**
+- At least one contribution
+- Testnet balance > 0
+
+```bash cURL
+curl -X POST https://tally.genlayer.com/api/v1/users/complete_builder_journey/ \
+  --cookie "sessionid=your_session"
+```
+
+### Response
+
+```json
+{
+  "message": "Builder journey completed successfully!",
+  "user": { /* updated user object with builder status */ }
+}
+```
+
+### Errors
+
+```json
+{
+  "error": "You need at least one contribution to complete the builder journey"
+}
+```
+
+## Start Validator Journey
+
+Join the validator waitlist.
+
+```bash cURL
+curl -X POST https://tally.genlayer.com/api/v1/users/start_validator_journey/ \
+  --cookie "sessionid=your_session"
+```
+
+### Response
+
+```json
+{
+  "message": "Validator journey started successfully!",
+  "user": { /* updated user object */ }
+}
+```
+
+## Check Deployments
+
+Check if user has deployed any smart contracts on GenLayer Studio.
+
+```bash cURL
+curl https://tally.genlayer.com/api/v1/users/check_deployments/ \
+  --cookie "sessionid=your_session"
+```
+
+### Response
+
+```json
+{
+  "has_deployments": true,
+  "deployment_count": 3,
+  "deployments": [
+    {
+      "contract_address": "0xabcdef...",
+      "deployed_at": "2024-01-20T10:00:00Z"
+    }
+  ]
+}
+```
+
+## Get Referrals
+
+Get detailed referral information for the authenticated user.
+
+```bash cURL
+curl https://tally.genlayer.com/api/v1/users/referrals/ \
+  --cookie "sessionid=your_session"
+```
+
+### Response
+
+```json
+{
+  "total_referrals": 5,
+  "builder_points": 250,
+  "validator_points": 150,
+  "referrals": [
+    {
+      "id": 100,
+      "name": "User 1",
+      "address": "0x...",
+      "profile_image_url": "https://...",
+      "total_points": 500,
+      "builder_contribution_points": 300,
+      "validator_contribution_points": 200,
+      "total_contributions": 15,
+      "is_validator": true,
+      "is_builder": true,
+      "created_at": "2024-01-15T10:30:00Z"
+    }
+  ]
+}
+```
+
+## Get Referral Points
+
+Quick endpoint for referral points only.
+
+```bash cURL
+curl https://tally.genlayer.com/api/v1/users/referral_points/ \
+  --cookie "sessionid=your_session"
+```
+
+### Response
+
+```json
+{
+  "builder_points": 250,
+  "validator_points": 150
+}
+```
+
+## Search Users
+
+Search for users by name, address, email, or social handles.
+
+```bash cURL
+curl "https://tally.genlayer.com/api/v1/users/search/?q=alice"
+```
+
+<ParamField query="q" type="string" required>
+  Search query (minimum 2 characters)
+</ParamField>
+
+### Response
+
+Returns up to 10 matching users.
+
+```json
+[
+  {
+    "id": 42,
+    "name": "Alice Builder",
+    "address": "0x1234...",
+    "profile_image_url": "https://..."
+  }
+]
+```
+
+## Get Active Validators
+
+Get list of active validators from the blockchain contract.
+
+```bash cURL
+curl https://tally.genlayer.com/api/v1/users/validators/
+```
+
+### Response
+
+```json
+[
+  "0x1234567890abcdef1234567890abcdef12345678",
+  "0xabcdef1234567890abcdef1234567890abcdef12"
+]
+```
+
+<Note>
+  This endpoint queries the GenLayer smart contract directly for real-time validator status.
+</Note>
+
+## Error Responses
+
+### Validation Errors
+
+```json
+{
+  "email": [
+    "This email domain does not exist. Please check for typos."
+  ],
+  "description": [
+    "Description must be 500 characters or less."
+  ]
+}
+```
+
+### Authentication Required
+
+```json
+{
+  "detail": "Authentication credentials were not provided."
+}
+```
